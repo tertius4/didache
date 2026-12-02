@@ -37,6 +37,13 @@ export function correctAnswerText(exercise: Exercise): string {
 	}
 }
 
+/** What is still missing before an incomplete answer can be checked, or null if nothing needs saying. */
+export function incompleteHint(exercise: Exercise): string | null {
+	if (exercise.type === 'match') return `Match all ${exercise.pairs.length} pairs to check`;
+
+	return null;
+}
+
 /** Fisher–Yates shuffle; never returns the original order for lists longer than one. */
 export function shuffle<T>(items: readonly T[], random = Math.random): T[] {
 	if (items.length < 2) return [...items];

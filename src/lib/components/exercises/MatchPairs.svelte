@@ -4,6 +4,8 @@
 	import { tile } from '#lib/components/ui/classes.ts';
 	import { shuffle } from '#lib/lesson/check.ts';
 
+	type Side = 'left' | 'right';
+
 	interface Props {
 		exercise: MatchExercise;
 		status: Status;
@@ -19,8 +21,10 @@
 	const rights = $derived(shuffle(exercise.pairs.map(([, r]) => r)));
 
 	let pairs = $state<Record<string, string>>({});
-	let activeLeft = $state<string | null>(null);
+	/** The item tapped first: a pair can be started from either column. */
+	let active = $state<{ side: Side; label: string } | null>(null);
 	const locked = $derived(status !== 'answering');
+	const made = $derived(Object.keys(pairs).length);
 
 	/** Each pair gets a colour based on when it was made. */
 	const pairOrder = $derived(Object.keys(pairs));
@@ -38,29 +42,56 @@
 		onanswer(Object.keys(pairs).length === exercise.pairs.length ? { ...pairs } : null);
 	}
 
+	function isActive(side: Side, label: string): boolean {
+		return active?.side === side && active.label === label;
+	}
+
+	/** Pairs two items, first freeing either of them from an earlier pair. */
+	function pair(left: string, right: string) {
+		const owner = leftForRight(right);
+		if (owner) delete pairs[owner];
+		pairs[left] = right;
+		active = null;
+		emit();
+	}
+
+	/** Tapping a paired item (with nothing waiting on the other side) undoes its pair. */
+	function unpair(left: string) {
+		delete pairs[left];
+		active = null;
+		emit();
+	}
+
+	function select(side: Side, label: string) {
+		active = isActive(side, label) ? null : { side, label };
+	}
+
 	function tapLeft(left: string) {
-		if (pairs[left]) {
-			delete pairs[left];
-			activeLeft = null;
-			emit();
-			return;
+		if (active?.side === 'right') {
+			pair(left, active.label);
+		} else if (pairs[left]) {
+			unpair(left);
+		} else {
+			select('left', left);
 		}
-		activeLeft = activeLeft === left ? null : left;
 	}
 
 	function tapRight(right: string) {
-		const existing = leftForRight(right);
-		if (existing) delete pairs[existing];
-		if (activeLeft) {
-			pairs[activeLeft] = right;
-			activeLeft = null;
+		const owner = leftForRight(right);
+		if (active?.side === 'left') {
+			pair(active.label, right);
+		} else if (owner) {
+			unpair(owner);
+		} else {
+			select('right', right);
 		}
-		emit();
 	}
 </script>
 
 <h2 class="text-2xl">{exercise.prompt}</h2>
-<p class="mt-1 text-foreground-muted">Tap an item on the left, then its match on the right.</p>
+<p class="mt-1 text-foreground-muted">
+	Pair each item on the left with one on the right. Tap any item, then its match.
+</p>
 
 {#snippet item(
 	label: string,
@@ -94,7 +125,7 @@
 	<div class="grid content-start gap-2.5">
 		{#each lefts as left (left)}
 			{@render item(left, colorForLeft(left), {
-				active: activeLeft === left,
+				active: isActive('left', left),
 				disabled: locked,
 				onclick: () => tapLeft(left)
 			})}
@@ -104,9 +135,14 @@
 		{#each rights as right (right)}
 			{@const owner = leftForRight(right)}
 			{@render item(right, owner ? colorForLeft(owner) : undefined, {
-				disabled: locked || (!activeLeft && !owner),
+				active: isActive('right', right),
+				disabled: locked,
 				onclick: () => tapRight(right)
 			})}
 		{/each}
 	</div>
 </div>
+
+<p class="mt-4 text-center text-sm text-foreground-muted" aria-live="polite">
+	{made} of {exercise.pairs.length} pairs matched
+</p>

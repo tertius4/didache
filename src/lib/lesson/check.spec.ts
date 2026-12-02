@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Exercise } from '#lib/content/types.ts';
-import { checkAnswer, correctAnswerText, move, shuffle } from './check';
+import { checkAnswer, correctAnswerText, incompleteHint, move, shuffle } from './check';
 
 const verse = { ref: 'Genesis 6:8', text: '…' };
 
@@ -84,5 +84,17 @@ describe('move', () => {
 	it('ignores moves past either end', () => {
 		expect(move(['a', 'b'], 0, -1)).toEqual(['a', 'b']);
 		expect(move(['a', 'b'], 1, 1)).toEqual(['a', 'b']);
+	});
+});
+
+describe('incompleteHint', () => {
+	it('tells how many pairs a match exercise needs', () => {
+		expect(incompleteHint(match)).toBe('Match all 2 pairs to check');
+	});
+
+	it('says nothing for exercises without a partial answer', () => {
+		for (const ex of [mc, fill, tf, order]) {
+			expect(incompleteHint(ex)).toBeNull();
+		}
 	});
 });

@@ -17,7 +17,8 @@
 	let selected = $state<string | null>(null);
 	const locked = $derived(status !== 'answering');
 
-	function choose(word: string | null) {
+	/** One tap answers: the lesson checks it straight away (see LessonPlayer). */
+	function choose(word: string) {
 		selected = word;
 		onanswer(word);
 	}
@@ -25,19 +26,16 @@
 
 <h2 class="text-2xl">{exercise.prompt}</h2>
 <p class="mt-6 font-display text-2xl leading-[2.2]">
-	{parts[0]}<button
-		type="button"
+	{parts[0]}<span
 		class={[
-			'mx-1.5 inline-block min-w-24 cursor-pointer px-3 py-0.5 font-sans text-lg leading-snug font-semibold disabled:cursor-default',
+			'mx-1.5 inline-block min-w-24 px-3 py-0.5 text-center font-sans text-lg leading-snug font-semibold',
 			!selected && 'border-b-2 border-border-strong',
 			selected && 'rounded-md border',
 			selected && status === 'answering' && 'border-primary bg-primary-soft',
 			status === 'correct' && 'border-success bg-success-soft text-success',
 			status === 'wrong' && 'border-error bg-error-soft text-error'
 		]}
-		disabled={locked || !selected}
-		aria-label={selected ? `Remove “${selected}”` : 'Empty blank'}
-		onclick={() => choose(null)}>{selected ?? '\u00a0'}</button
+		>{#if selected}{selected}{:else}<span class="sr-only">blank</span>&nbsp;{/if}</span
 	>{parts[1]}
 </p>
 

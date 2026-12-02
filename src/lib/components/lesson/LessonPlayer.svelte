@@ -3,8 +3,9 @@
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import type { LessonLocation } from '#lib/content/index.ts';
-	import type { AnyAnswer } from '#lib/content/types.ts';
+	import type { AnyAnswer, Exercise } from '#lib/content/types.ts';
 	import { LessonSession } from '#lib/lesson/engine.svelte.ts';
+	import { incompleteHint } from '#lib/lesson/check.ts';
 	import { progress } from '#lib/progress/store.svelte.ts';
 	import { scrollPageToTop } from '#lib/components/ui/scroll.ts';
 	import { track } from '#lib/analytics.ts';
@@ -26,6 +27,9 @@
 
 	const { location }: Props = $props();
 
+	/** Exercise types where one tap is the whole answer, so it is checked straight away. */
+	const INSTANT: ReadonlySet<Exercise['type']> = new Set(['mc', 'truefalse', 'fill']);
+
 	// svelte-ignore state_referenced_locally
 	const { section, unit, lesson, key } = location;
 	const ids = { section: section.id, unit: unit.id, lesson: lesson.id };
@@ -42,6 +46,11 @@
 	const lastCard = $derived(cardIndex === lesson.story.length - 1);
 	/** Fetched ahead so the next card's picture is there when "Next" is tapped. */
 	const nextImage = $derived(lesson.story[cardIndex + 1]?.image);
+	const instant = $derived(session.current ? INSTANT.has(session.current.type) : false);
+	/** Why "Check" is still disabled, shown above it. */
+	const hint = $derived(
+		answer === null && session.current ? incompleteHint(session.current) : null
+	);
 	const barValue = $derived(
 		phase === 'story' ? (cardIndex + 1) / lesson.story.length : session.progress
 	);
@@ -103,6 +112,11 @@
 			correct: result.correct,
 			attempt: result.attempt
 		});
+	}
+
+	function onanswer(a: AnyAnswer | null) {
+		answer = a;
+		if (instant && a !== null && session.status === 'answering') check();
 	}
 
 	function continueOn() {
@@ -170,11 +184,7 @@
 				</p>
 			{/if}
 			{#key session.position}
-				<ExerciseView
-					exercise={session.current}
-					status={session.status}
-					onanswer={(a) => (answer = a)}
-				/>
+				<ExerciseView exercise={session.current} status={session.status} {onanswer} />
 			{/key}
 		{:else if phase === 'complete'}
 			<LessonComplete
@@ -205,9 +215,27 @@
 	{:else if phase === 'exercises' && session.current}
 		<!-- The bar stays put while the result slides up over it, so the lesson never jumps. -->
 		<ActionBar>
-			<Button disabled={answer === null || session.status !== 'answering'} onclick={check}
-				><Icon name="check" size={16} /> Check</Button
-			>
+			{#if instant}
+				<p class="py-3.5 text-center text-foreground-muted">Tap your answer</p>
+			{:else}
+				{#if hint}
+					<p
+						id="check-hint"
+						class="mb-2 text-center text-sm text-foreground-muted"
+						aria-live="polite"
+					>
+						{hint}
+					</p>
+				{/if}
+				<Button
+					disabled={answer === null || session.status !== 'answering'}
+					aria-describedby={hint ? 'check-hint' : undefined}
+					onclick={check}
+				>
+					<Icon name="check" size={16} />
+					<span>Check</span>
+				</Button>
+			{/if}
 			{#if session.status !== 'answering'}
 				<FeedbackBanner exercise={session.current} correct={lastCorrect} oncontinue={continueOn} />
 			{/if}
