@@ -42,6 +42,11 @@ export const lesson: Lesson = {
 	title: 'Let there be light',
 	passage: 'Genesis 1:1–13',
 	illustration: 'world',
+	video: {
+		src: '/media/bible-stories/creation/let-there-be-light/video.mp4',
+		poster: '/media/bible-stories/creation/let-there-be-light/poster.webp',
+		duration: '0:44'
+	},
 	story: [
 		{
 			// Genesis 1:1–2
@@ -49,7 +54,7 @@ export const lesson: Lesson = {
 			title: 'In the beginning',
 			body: 'In the beginning, God created the heavens and the earth. Before anything else existed, there was God. At first the earth was dark and empty, covered with deep water.',
 			verse: gen1_1_2,
-			illustration: 'world'
+			image: '/media/bible-stories/creation/let-there-be-light/in-the-beginning.webp'
 		},
 		{
 			// Genesis 1:3–5
@@ -57,7 +62,7 @@ export const lesson: Lesson = {
 			title: 'Let there be light',
 			body: 'Then God spoke: “Let there be light,” and there was light. God saw that the light was good. He called the light Day and the darkness Night. That was the first day.',
 			verse: gen1_3,
-			illustration: 'rainbow'
+			image: '/media/bible-stories/creation/let-there-be-light/let-there-be-light.webp'
 		},
 		{
 			// Genesis 1:6–8
@@ -65,7 +70,7 @@ export const lesson: Lesson = {
 			title: 'Sky and sea',
 			body: 'On the second day God made the sky. He spread it out like a great dome, with the waters below and the clouds above.',
 			verse: gen1_6,
-			illustration: 'rain'
+			image: '/media/bible-stories/creation/let-there-be-light/sky-and-sea.webp'
 		},
 		{
 			// Genesis 1:9–13
@@ -73,7 +78,7 @@ export const lesson: Lesson = {
 			title: 'Land and plants',
 			body: 'On the third day God gathered the waters into seas, and dry land appeared. He filled it with grass, plants and trees full of fruit. And God saw that it was good.',
 			verse: gen1_12,
-			illustration: 'mountain'
+			image: '/media/bible-stories/creation/let-there-be-light/land-and-plants.webp'
 		}
 	],
 	exercises: [

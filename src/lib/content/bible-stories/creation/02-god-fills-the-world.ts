@@ -38,6 +38,11 @@ export const lesson: Lesson = {
 	title: 'God fills the world',
 	passage: 'Genesis 1:14–25',
 	illustration: 'dove',
+	video: {
+		src: '/media/bible-stories/creation/god-fills-the-world/video.mp4',
+		poster: '/media/bible-stories/creation/god-fills-the-world/poster.webp',
+		duration: '0:43'
+	},
 	story: [
 		{
 			// Genesis 1:14–19
@@ -45,7 +50,7 @@ export const lesson: Lesson = {
 			title: 'Sun, moon and stars',
 			body: 'On the fourth day God made the sun to rule the day and the moon to rule the night. He made the stars too, more than anyone can count.',
 			verse: gen1_16,
-			illustration: 'world'
+			image: '/media/bible-stories/creation/god-fills-the-world/sun-moon-and-stars.webp'
 		},
 		{
 			// Genesis 1:20–23
@@ -53,7 +58,7 @@ export const lesson: Lesson = {
 			title: 'Fish and birds',
 			body: 'On the fifth day God filled the seas with fish and great sea creatures, and the sky with birds. He blessed them and told them to multiply and fill the earth.',
 			verse: gen1_22,
-			illustration: 'dove'
+			image: '/media/bible-stories/creation/god-fills-the-world/fish-and-birds.webp'
 		},
 		{
 			// Genesis 1:24–25
@@ -61,7 +66,7 @@ export const lesson: Lesson = {
 			title: 'Animals of every kind',
 			body: 'On the sixth day God made animals to live on the land: cattle and sheep, creeping things and wild animals, each according to its kind.',
 			verse: gen1_25,
-			illustration: 'ark'
+			image: '/media/bible-stories/creation/god-fills-the-world/animals-of-every-kind.webp'
 		},
 		{
 			// Genesis 1:1–25
@@ -69,7 +74,7 @@ export const lesson: Lesson = {
 			title: 'Made and filled',
 			body: 'Do you see the pattern? First God made the spaces: day and night, sky and sea, and land. Then he filled each one. God does everything with order and care.',
 			verse: gen1_2,
-			illustration: 'scroll'
+			image: '/media/bible-stories/creation/god-fills-the-world/made-and-filled.webp'
 		}
 	],
 	exercises: [

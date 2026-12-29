@@ -30,6 +30,11 @@ export const lesson: Lesson = {
 	title: 'Very good',
 	passage: 'Genesis 1:26–2:3',
 	illustration: 'scroll',
+	video: {
+		src: '/media/bible-stories/creation/very-good/video.mp4',
+		poster: '/media/bible-stories/creation/very-good/poster.webp',
+		duration: '0:46'
+	},
 	story: [
 		{
 			// Genesis 1:26–27
@@ -37,7 +42,7 @@ export const lesson: Lesson = {
 			title: 'In his image',
 			body: 'Last of all, God made people. “God created man in his own image, male and female he created them.” People are not like the animals. We are made to know God.',
 			verse: gen1_27,
-			illustration: 'cloak'
+			image: '/media/bible-stories/creation/very-good/in-his-image.webp'
 		},
 		{
 			// Genesis 1:28–30
@@ -45,7 +50,7 @@ export const lesson: Lesson = {
 			title: 'Fill the earth and care for it',
 			body: 'God blessed them. He told them to have children and fill the earth, and to rule over it and care for every living thing. He gave them plants and fruit for food.',
 			verse: gen1_28,
-			illustration: 'vineyard'
+			image: '/media/bible-stories/creation/very-good/fill-and-care.webp'
 		},
 		{
 			// Genesis 1:31
@@ -53,7 +58,7 @@ export const lesson: Lesson = {
 			title: 'Very good',
 			body: 'God saw everything that he had made, and behold, it was very good. There was no sin, no sickness and no death. That was the sixth day.',
 			verse: gen1_31,
-			illustration: 'rainbow'
+			image: '/media/bible-stories/creation/very-good/very-good.webp'
 		},
 		{
 			// Genesis 2:1–3
@@ -61,7 +66,7 @@ export const lesson: Lesson = {
 			title: 'The seventh day',
 			body: 'On the seventh day God rested from all his work. He wasn’t tired. His work was finished. He blessed the seventh day and made it holy.',
 			verse: gen2_3,
-			illustration: 'altar'
+			image: '/media/bible-stories/creation/very-good/the-seventh-day.webp'
 		}
 	],
 	exercises: [
