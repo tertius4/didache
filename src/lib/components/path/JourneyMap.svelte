@@ -14,30 +14,45 @@
 	/** Height of one stop on the road, in px; the road is drawn on the same grid. */
 	const ROW = 176;
 
-	const stops = $derived(
-		section.units.map((unit) => ({
-			unit,
-			done: unit.lessons.filter((l) => progress.isComplete(lessonKey(section.id, unit.id, l.id)))
-				.length,
-			complete: !unit.comingSoon && progress.isUnitComplete(section.id, unit)
-		}))
-	);
+	const stops = $derived(buildStops());
 	/** "You are here": the first open unit that isn't finished. */
 	const currentIndex = $derived(stops.findIndex((s) => !s.unit.comingSoon && !s.complete));
 	const count = $derived(stops.length + 1); // + the "coming soon" stop
+	const road = $derived(buildRoad());
+	/** Whether the closing "coming soon" stop has its medallion on the right. */
+	const endsRight = $derived(stops.length % 2 === 1);
+
+	function buildStops() {
+		const list = [];
+		for (const unit of section.units) {
+			let done = 0;
+			for (const lesson of unit.lessons) {
+				if (progress.isComplete(lessonKey(section.id, unit.id, lesson.id))) done++;
+			}
+			const complete = !unit.comingSoon && progress.isUnitComplete(section.id, unit);
+			list.push({ unit, done, complete });
+		}
+		return list;
+	}
 
 	/** Medallions alternate between 25% and 75% of the width; the road winds between them. */
-	const x = (i: number) => (i % 2 === 0 ? 25 : 75);
-	const y = (i: number) => i * ROW + ROW / 2;
-	const road = $derived(
-		Array.from({ length: count }, (_, i) => i)
-			.map((i) =>
-				i === 0
-					? `M ${x(0)} ${y(0)}`
-					: `C ${x(i - 1)} ${y(i - 1) + ROW / 2}, ${x(i)} ${y(i) - ROW / 2}, ${x(i)} ${y(i)}`
-			)
-			.join(' ')
-	);
+	function x(i: number): number {
+		return i % 2 === 0 ? 25 : 75;
+	}
+
+	function y(i: number): number {
+		return i * ROW + ROW / 2;
+	}
+
+	function buildRoad(): string {
+		const parts = [`M ${x(0)} ${y(0)}`];
+		for (let i = 1; i < count; i++) {
+			const from = `${x(i - 1)} ${y(i - 1) + ROW / 2}`;
+			const to = `${x(i)} ${y(i) - ROW / 2}`;
+			parts.push(`C ${from}, ${to}, ${x(i)} ${y(i)}`);
+		}
+		return parts.join(' ');
+	}
 </script>
 
 <div class="relative" style:height="{count * ROW}px">
@@ -163,13 +178,13 @@
 			<span
 				class={[
 					'mx-auto grid size-24 place-items-center rounded-full border-2 border-dashed border-border-strong text-foreground-subtle',
-					stops.length % 2 === 1 && 'order-2'
+					endsRight && 'order-2'
 				]}
 				aria-hidden="true"
 			>
 				<Icon name="star" size={26} />
 			</span>
-			<span class={['grid gap-0.5 px-2', stops.length % 2 === 1 ? 'text-right' : 'text-left']}>
+			<span class={['grid gap-0.5 px-2', endsRight ? 'text-right' : 'text-left']}>
 				<span class="font-display text-xl font-semibold text-foreground-muted">
 					{stops.length ? 'The road continues' : 'Coming soon'}
 				</span>

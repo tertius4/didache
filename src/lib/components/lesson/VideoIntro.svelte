@@ -19,6 +19,9 @@
 
 	const { lesson, section, unit, onplay, onended, onread, onpractice }: Props = $props();
 
+	let flashTimer: ReturnType<typeof setTimeout> | undefined;
+	let started = false;
+
 	let paused = $state(true);
 	let ended = $state(false);
 	let muted = $state(false);
@@ -26,8 +29,6 @@
 	let duration = $state(0);
 	/** Icon that briefly flashes in the centre after a tap, like a shorts player. */
 	let flash = $state<'play' | 'pause' | null>(null);
-	let flashTimer: ReturnType<typeof setTimeout> | undefined;
-	let started = false;
 
 	const progressPct = $derived(duration ? (currentTime / duration) * 100 : 0);
 
@@ -41,6 +42,7 @@
 
 	function handlePlay() {
 		if (started) return;
+
 		started = true;
 		onplay();
 	}
@@ -49,6 +51,7 @@
 	function onkeydown(e: KeyboardEvent) {
 		if (!lesson.video || (e.key !== ' ' && e.key !== 'k')) return;
 		if (e.target instanceof HTMLElement && e.target.closest('button, a, input, textarea')) return;
+
 		e.preventDefault();
 		toggle();
 	}

@@ -14,13 +14,19 @@
 	const { exercise, correct, oncontinue }: Props = $props();
 
 	const praise = ['Well done!', 'Excellent!', 'That’s right!', 'Great job!', 'Amen!'];
-	const heading = $derived(
-		correct ? praise[Math.floor(Math.random() * praise.length)] : 'Not quite'
-	);
 
-	let sheet = $state<HTMLDivElement>();
-	// Ready for Enter/Space, without scrolling the lesson underneath.
-	$effect(() => sheet?.querySelector('button')?.focus({ preventScroll: true }));
+	const heading = $derived(pickHeading());
+
+	/** Ready for Enter/Space, without scrolling the lesson underneath. */
+	function focusContinue(sheet: HTMLElement) {
+		sheet.querySelector('button')?.focus({ preventScroll: true });
+	}
+
+	function pickHeading(): string {
+		if (!correct) return 'Not quite';
+
+		return praise[Math.floor(Math.random() * praise.length)];
+	}
 </script>
 
 <!--
@@ -30,7 +36,7 @@
 -->
 <div class="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden pt-6">
 	<div
-		bind:this={sheet}
+		{@attach focusContinue}
 		class={[
 			'pointer-events-auto max-h-[75dvh] animate-slide-up overflow-y-auto rounded-t-2xl border-t-2 px-5 pt-5 pb-4.5 shadow-[0_-8px_24px_-12px_color-mix(in_srgb,var(--color-overlay)_40%,transparent)]',
 			correct ? 'border-success bg-success-soft' : 'border-error bg-error-soft'

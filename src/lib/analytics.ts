@@ -30,8 +30,12 @@ export function initAnalytics(): void {
 		});
 		client = posthog;
 		logPostHog('info', 'analytics client initialized', { runtime: 'browser' });
-		for (const [event, props] of pending ?? []) posthog.capture(event, props);
-		for (const error of pendingExceptions) posthog.captureException(error);
+		for (const [event, props] of pending ?? []) {
+			posthog.capture(event, props);
+		}
+		for (const error of pendingExceptions) {
+			posthog.captureException(error);
+		}
 		pending = [];
 		pendingExceptions = [];
 	});

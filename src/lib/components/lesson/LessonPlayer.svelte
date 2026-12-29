@@ -48,61 +48,70 @@
 	const nextImage = $derived(lesson.story[cardIndex + 1]?.image);
 	const instant = $derived(session.current ? INSTANT.has(session.current.type) : false);
 	/** Why "Check" is still disabled, shown above it. */
-	const hint = $derived(
-		answer === null && session.current ? incompleteHint(session.current) : null
-	);
-	const barValue = $derived(
-		phase === 'story' ? (cardIndex + 1) / lesson.story.length : session.progress
-	);
+	const hint = $derived(currentHint());
+	const barValue = $derived(currentBarValue());
+	const progressLabel = $derived(phase === 'story' ? 'Story progress' : 'Exercise progress');
+	const answered = $derived(session.status !== 'answering');
+	const checkDisabled = $derived(answer === null || answered);
+	const showDevSkip = $derived(dev && phase !== 'complete');
 
 	onMount(() => {
 		return () => {
+			// Only clear our own bar: the next lesson may already have set its own.
+			if (sheetBars.top === topBar) sheetBars.top = undefined;
 			if (phase !== 'complete') {
 				track('lesson_abandoned', { ...ids, phase, solved: session.solved, total: session.total });
 			}
 		};
 	});
 
-	$effect(() => {
-		if (phase === 'story') track('story_card_viewed', { ...ids, card: card.id });
-	});
+	function currentHint(): string | null {
+		if (answer !== null || !session.current) return null;
 
-	// The close/progress bar sits on the sheet, above the scrolling text (ActionBar does the
-	// same below it).
-	$effect(() => {
-		const inLesson = phase === 'story' || phase === 'exercises';
-		sheetBars.top = inLesson ? topBar : undefined;
-	});
-	$effect(() => () => {
-		// Only clear our own bar: the next lesson may already have set its own.
-		if (sheetBars.top === topBar) sheetBars.top = undefined;
-	});
+		return incompleteHint(session.current);
+	}
+
+	function currentBarValue(): number {
+		if (phase === 'story') return (cardIndex + 1) / lesson.story.length;
+
+		return session.progress;
+	}
 
 	function goTo(next: typeof phase) {
 		phase = next;
+		// The close/progress bar sits on the sheet, above the scrolling text (ActionBar does the
+		// same below it).
+		const inLesson = next === 'story' || next === 'exercises';
+		sheetBars.top = inLesson ? topBar : undefined;
 		scrollPageToTop();
 	}
 
 	function readStory() {
-		cardIndex = 0;
 		goTo('story');
 		track('story_opened', ids);
+		showCard(0);
+	}
+
+	function showCard(index: number) {
+		cardIndex = index;
+		track('story_card_viewed', { ...ids, card: lesson.story[index].id });
 	}
 
 	function prevCard() {
 		if (cardIndex === 0) goTo('video');
-		else cardIndex--;
+		else showCard(cardIndex - 1);
 	}
 
 	function nextCard() {
 		if (lastCard) goTo('exercises');
-		else cardIndex++;
+		else showCard(cardIndex + 1);
 		scrollPageToTop();
 	}
 
 	function check() {
 		const ex = session.current;
 		if (answer === null || !ex) return;
+
 		const result = session.submit(answer);
 		lastCorrect = result.correct;
 		track('exercise_answered', {
@@ -151,10 +160,7 @@
 			href={resolve('/learn/[section]/[unit]', { section: section.id, unit: unit.id })}
 			aria-label="Close lesson"><Icon name="xmark" size={22} /></a
 		>
-		<ProgressBar
-			value={barValue}
-			label={phase === 'story' ? 'Story progress' : 'Exercise progress'}
-		/>
+		<ProgressBar value={barValue} label={progressLabel} />
 	</header>
 {/snippet}
 
@@ -228,7 +234,7 @@
 					</p>
 				{/if}
 				<Button
-					disabled={answer === null || session.status !== 'answering'}
+					disabled={checkDisabled}
 					aria-describedby={hint ? 'check-hint' : undefined}
 					onclick={check}
 				>
@@ -236,14 +242,14 @@
 					<span>Check</span>
 				</Button>
 			{/if}
-			{#if session.status !== 'answering'}
+			{#if answered}
 				<FeedbackBanner exercise={session.current} correct={lastCorrect} oncontinue={continueOn} />
 			{/if}
 		</ActionBar>
 	{/if}
 
 	<!-- Dev-only shortcut: completes the lesson without analytics. `dev` is false in builds. -->
-	{#if dev && phase !== 'complete'}
+	{#if showDevSkip}
 		<button
 			type="button"
 			onclick={complete}

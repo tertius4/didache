@@ -5,6 +5,7 @@
 	import { shuffle } from '#lib/lesson/check.ts';
 
 	type Side = 'left' | 'right';
+	type Item = { label: string; color: string | undefined; active: boolean };
 
 	interface Props {
 		exercise: MatchExercise;
@@ -17,17 +18,37 @@
 	/** One theme colour per pair (see `--color-pair-*` in app.css). */
 	const colors = [1, 2, 3, 4, 5].map((n) => `var(--color-pair-${n})`);
 
-	const lefts = $derived(shuffle(exercise.pairs.map(([l]) => l)));
-	const rights = $derived(shuffle(exercise.pairs.map(([, r]) => r)));
-
 	let pairs = $state<Record<string, string>>({});
 	/** The item tapped first: a pair can be started from either column. */
 	let active = $state<{ side: Side; label: string } | null>(null);
+
+	const lefts = $derived(shuffle(exercise.pairs.map(([l]) => l)));
+	const rights = $derived(shuffle(exercise.pairs.map(([, r]) => r)));
 	const locked = $derived(status !== 'answering');
 	const made = $derived(Object.keys(pairs).length);
-
 	/** Each pair gets a colour based on when it was made. */
 	const pairOrder = $derived(Object.keys(pairs));
+	const leftItems = $derived(buildLeftItems());
+	const rightItems = $derived(buildRightItems());
+
+	function buildLeftItems(): Item[] {
+		const items: Item[] = [];
+		for (const label of lefts) {
+			const color = colorForLeft(label);
+			items.push({ label, color, active: isActive('left', label) });
+		}
+		return items;
+	}
+
+	function buildRightItems(): Item[] {
+		const items: Item[] = [];
+		for (const label of rights) {
+			const owner = leftForRight(label);
+			const color = owner ? colorForLeft(owner) : undefined;
+			items.push({ label, color, active: isActive('right', label) });
+		}
+		return items;
+	}
 
 	function colorForLeft(left: string): string | undefined {
 		const i = pairOrder.indexOf(left);
@@ -93,17 +114,13 @@
 	Pair each item on the left with one on the right. Tap any item, then its match.
 </p>
 
-{#snippet item(
-	label: string,
-	color: string | undefined,
-	props: { active?: boolean; disabled: boolean; onclick: () => void }
-)}
+{#snippet item({ label, color, active }: Item, onclick: () => void)}
 	<button
 		type="button"
 		class={[
 			tile(
 				{
-					selected: props.active,
+					selected: active,
 					paired: !!color,
 					correct: status === 'correct',
 					wrong: status === 'wrong'
@@ -113,9 +130,9 @@
 			'min-h-16 text-[15px] disabled:text-foreground'
 		]}
 		style:--pair={color}
-		disabled={props.disabled}
-		aria-pressed={props.active === undefined ? undefined : props.active}
-		onclick={props.onclick}
+		disabled={locked}
+		aria-pressed={active}
+		{onclick}
 	>
 		{label}
 	</button>
@@ -123,22 +140,13 @@
 
 <div class="mt-5 grid grid-cols-2 gap-3">
 	<div class="grid content-start gap-2.5">
-		{#each lefts as left (left)}
-			{@render item(left, colorForLeft(left), {
-				active: isActive('left', left),
-				disabled: locked,
-				onclick: () => tapLeft(left)
-			})}
+		{#each leftItems as left (left.label)}
+			{@render item(left, () => tapLeft(left.label))}
 		{/each}
 	</div>
 	<div class="grid content-start gap-2.5">
-		{#each rights as right (right)}
-			{@const owner = leftForRight(right)}
-			{@render item(right, owner ? colorForLeft(owner) : undefined, {
-				active: isActive('right', right),
-				disabled: locked,
-				onclick: () => tapRight(right)
-			})}
+		{#each rightItems as right (right.label)}
+			{@render item(right, () => tapRight(right.label))}
 		{/each}
 	</div>
 </div>

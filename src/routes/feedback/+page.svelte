@@ -16,12 +16,17 @@
 	});
 
 	/** Opened straight from a link: back to the intro if it hasn't been seen yet. */
-	const fallback = $derived(
-		progress.seenIntro ? resolve('/learn/[section]', { section: sections[0].id }) : resolve('/')
-	);
+	const fallback = $derived(fallbackHref());
+
+	function fallbackHref() {
+		if (!progress.seenIntro) return resolve('/');
+
+		return resolve('/learn/[section]', { section: sections[0].id });
+	}
 
 	function back(e: MouseEvent) {
 		if (!cameFromApp) return;
+
 		e.preventDefault();
 		history.back();
 	}

@@ -32,12 +32,17 @@
 			'border border-on-overlay/40 bg-overlay/30 text-on-overlay backdrop-blur-sm hover:bg-on-overlay/10'
 	};
 
-	const classes = $derived([
-		'inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-5 py-3.5 font-semibold no-underline transition-colors',
-		'disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-foreground-subtle',
-		variants[variant],
-		className
-	]);
+	const classes = $derived(buildClasses());
+
+	function buildClasses() {
+		return [
+			'inline-flex w-full cursor-pointer items-center justify-center gap-2',
+			'rounded-lg px-5 py-3.5 font-semibold no-underline transition-colors',
+			'disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-foreground-subtle',
+			variants[variant],
+			className
+		];
+	}
 </script>
 
 {#if rest.href !== undefined}

@@ -21,31 +21,38 @@
 		{
 			art: '/media/about/about-faith-handed-down.webp',
 			title: 'Every answer rooted in Scripture',
-			body: 'Each lesson opens with a short video of the Bible story, then quick exercises. Every question points you back to the verse.'
+			body:
+				'Each lesson opens with a short video of the Bible story, then quick exercises. ' +
+				'Every question points you back to the verse.'
 		},
 		{
 			art: '/media/about/about-safe-at-home.webp',
 			title: 'Help us test Didache',
-			body: 'We’re still testing Didache, and we’d love your feedback. Tap the speech bubble at the top of any page to tell us what you think.'
+			body:
+				'We’re still testing Didache, and we’d love your feedback. ' +
+				'Tap the speech bubble at the top of any page to tell us what you think.'
 		}
 	];
 
 	const journey = resolve('/learn/[section]', { section: sections[0].id });
 
+	// Swipe left/right between slides; vertical drags still scroll the page (touch-pan-y).
+	let swipeStart: { x: number; y: number; id: number } | null = null;
+
 	let index = $state(0);
+
 	const slide = $derived(slides[index]);
 	const last = $derived(index === slides.length - 1);
 
-	// Saved progress loads after hydration (in the layout), so wait for it, then decide once:
-	// returning visitors skip straight to the journey.
-	let checkedReturning = false;
-	$effect(() => {
-		if (!progress.ready || checkedReturning) return;
-		checkedReturning = true;
-		if (progress.seenIntro) goto(journey, { replaceState: true });
-	});
-
 	onMount(() => {
+		// Returning visitors skip straight to the journey. This runs before the layout's own
+		// onMount, so load saved progress here (safe to call twice).
+		progress.load();
+		if (progress.seenIntro) {
+			goto(journey, { replaceState: true });
+			return;
+		}
+
 		// Coming back from "More about Didache": return to the same slide.
 		const saved = Number(new URL(location.href).searchParams.get('slide'));
 		if (saved >= 1 && saved <= slides.length) index = saved - 1;
@@ -61,20 +68,20 @@
 		if (i >= 0 && i < slides.length && i !== index) show(i);
 	}
 
-	// Swipe left/right between slides; vertical drags still scroll the page (touch-pan-y).
-	let swipeStart: { x: number; y: number; id: number } | null = null;
-
 	function onpointerdown(e: PointerEvent) {
 		if (!e.isPrimary || e.button !== 0) return;
+
 		swipeStart = { x: e.clientX, y: e.clientY, id: e.pointerId };
 	}
 
 	function onpointerup(e: PointerEvent) {
 		if (!swipeStart || e.pointerId !== swipeStart.id) return;
+
 		const dx = e.clientX - swipeStart.x;
 		const dy = e.clientY - swipeStart.y;
 		swipeStart = null;
 		if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+
 		step(dx < 0 ? index + 1 : index - 1);
 	}
 

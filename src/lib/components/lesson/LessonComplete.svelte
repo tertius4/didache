@@ -23,9 +23,12 @@
 	const pct = $derived(Math.round(accuracy * 100));
 	/** The story's closing verse is the one to carry away. */
 	const keyVerse = $derived(lesson.story.toReversed().find((c) => c.verse)?.verse);
-	const unitHref = $derived(
-		resolve('/learn/[section]/[unit]', { section: location.section.id, unit: location.unit.id })
-	);
+	const unitHref = $derived(buildUnitHref());
+
+	function buildUnitHref() {
+		const params = { section: location.section.id, unit: location.unit.id };
+		return resolve('/learn/[section]/[unit]', params);
+	}
 </script>
 
 <div class="grid animate-pop-in grid-cols-1 gap-5 pt-6 pb-6 text-center">

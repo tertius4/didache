@@ -13,6 +13,8 @@
 
 	let selected = $state<boolean | null>(null);
 
+	const locked = $derived(status !== 'answering');
+
 	function choose(value: boolean) {
 		selected = value;
 		onanswer(value);
@@ -39,7 +41,7 @@
 				),
 				'font-display text-xl'
 			]}
-			disabled={status !== 'answering'}
+			disabled={locked}
 			aria-pressed={mine}
 			onclick={() => choose(value)}
 		>

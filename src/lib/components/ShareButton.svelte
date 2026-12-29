@@ -14,8 +14,9 @@
 
 	const { title, text, context }: Props = $props();
 
-	let copied = $state(false);
 	let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+
+	let copied = $state(false);
 
 	async function shareNatively(url: string): Promise<'shared' | 'cancelled' | 'failed'> {
 		try {
@@ -23,6 +24,7 @@
 			return 'shared';
 		} catch (error) {
 			if (error instanceof DOMException && error.name === 'AbortError') return 'cancelled';
+
 			return 'failed';
 		}
 	}
@@ -40,7 +42,7 @@
 	}
 
 	async function onclick() {
-		const url = "https://didache.co.za";
+		const url = 'https://didache.co.za';
 		if (typeof navigator.share === 'function') {
 			const result = await shareNatively(url);
 			if (result === 'shared') track('page_shared', { method: 'native', ...context });

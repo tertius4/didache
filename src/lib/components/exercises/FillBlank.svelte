@@ -12,9 +12,10 @@
 
 	const { exercise, status, onanswer }: Props = $props();
 
+	let selected = $state<string | null>(null);
+
 	const options = $derived(shuffle(exercise.options));
 	const parts = $derived(exercise.text.split('___'));
-	let selected = $state<string | null>(null);
 	const locked = $derived(status !== 'answering');
 
 	/** One tap answers: the lesson checks it straight away (see LessonPlayer). */

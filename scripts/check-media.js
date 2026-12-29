@@ -7,7 +7,8 @@
  *
  * The sizes come from lesson 1, which is the model for every lesson. To allow
  * a new kind of file, add a rule to RULES. No dependencies: it reads the
- * sizes straight from the WebP, PNG, JPEG and MP4 headers.
+ * sizes straight from the WebP, PNG, JPEG and MP4 headers; captions only need
+ * to be WebVTT.
  */
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -21,6 +22,7 @@ const content = join(root, 'src', 'lib', 'content');
 /** First matching rule wins. Paths are relative to static/media, with / separators. */
 const RULES = [
 	{ what: 'lesson video', match: /^[^/]+\/[^/]+\/[^/]+\/video\.mp4$/, size: [720, 1280] },
+	{ what: 'video captions', match: /^[^/]+\/[^/]+\/[^/]+\/captions\.vtt$/, vtt: true },
 	{ what: 'video poster', match: /^[^/]+\/[^/]+\/[^/]+\/poster\.webp$/, size: [900, 1600] },
 	{ what: 'story card', match: /^[^/]+\/[^/]+\/[^/]+\/[a-z0-9-]+\.webp$/, size: [1200, 900] },
 	{ what: 'unit icon', match: /^[^/]+\/[^/]+\/icon\.webp$/, square: true },
@@ -32,8 +34,10 @@ const RULES = [
 
 function webpSize(b) {
 	if (b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') return null;
+
 	const chunk = b.toString('ascii', 12, 16);
 	if (chunk === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+
 	if (chunk === 'VP8L') {
 		const [b0, b1, b2, b3] = [b[21], b[22], b[23], b[24]];
 		return [
@@ -42,23 +46,29 @@ function webpSize(b) {
 		];
 	}
 	if (chunk === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+
 	return null;
 }
 
 function pngSize(b) {
 	if (b.readUInt32BE(0) !== 0x89504e47) return null;
+
 	return [b.readUInt32BE(16), b.readUInt32BE(20)];
 }
 
 function jpegSize(b) {
 	if (b[0] !== 0xff || b[1] !== 0xd8) return null;
+
 	let i = 2;
 	while (i + 9 < b.length) {
 		if (b[i] !== 0xff) return null;
+
 		const marker = b[i + 1];
 		const len = b.readUInt16BE(i + 2);
-		if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker))
+		if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
 			return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+		}
+
 		i += 2 + len;
 	}
 	return null;
@@ -67,15 +77,18 @@ function jpegSize(b) {
 /** Width and height of the first video track, from its tkhd box. */
 function mp4Size(b) {
 	const walk = (start, end) => {
-		for (let i = start; i + 8 <= end; ) {
+		for (let i = start; i + 8 <= end;) {
 			let size = b.readUInt32BE(i);
 			const type = b.toString('ascii', i + 4, i + 8);
 			let head = 8;
 			if (size === 1) {
 				size = Number(b.readBigUInt64BE(i + 8));
 				head = 16;
-			} else if (size === 0) size = end - i;
+			} else if (size === 0) {
+				size = end - i;
+			}
 			if (size < head) return null;
+
 			if (type === 'moov' || type === 'trak') {
 				const found = walk(i + head, i + size);
 				if (found) return found;
@@ -100,6 +113,7 @@ function sizeOf(path) {
 
 function files(dir) {
 	if (!existsSync(dir)) return [];
+
 	return readdirSync(dir).flatMap((name) => {
 		const p = join(dir, name);
 		return statSync(p).isDirectory() ? files(p) : [p];
@@ -119,6 +133,12 @@ for (const path of files(media)) {
 	}
 	checked++;
 	if (rule.any) continue;
+	if (rule.vtt) {
+		if (!readFileSync(path, 'utf8').startsWith('WEBVTT')) {
+			problems.push(`${rel}: ${rule.what} must start with WEBVTT`);
+		}
+		continue;
+	}
 	const size = sizeOf(path);
 	if (!size) {
 		problems.push(`${rel}: can't read its size (is it a real ${rel.split('.').pop()} file?)`);
@@ -126,8 +146,9 @@ for (const path of files(media)) {
 	}
 	const [w, h] = size;
 	if (rule.square && w !== h) problems.push(`${rel}: ${rule.what} is ${w}×${h}, must be square`);
-	if (rule.size && (w !== rule.size[0] || h !== rule.size[1]))
+	if (rule.size && (w !== rule.size[0] || h !== rule.size[1])) {
 		problems.push(`${rel}: ${rule.what} is ${w}×${h}, must be ${rule.size[0]}×${rule.size[1]}`);
+	}
 }
 
 for (const path of files(content).filter(
@@ -135,8 +156,9 @@ for (const path of files(content).filter(
 )) {
 	const text = readFileSync(path, 'utf8');
 	for (const m of text.matchAll(/['"`](\/media\/[\w\-/.]+\.\w+)['"`]/g)) {
-		if (!existsSync(join(root, 'static', m[1])))
+		if (!existsSync(join(root, 'static', m[1]))) {
 			problems.push(`${relative(root, path)}: points at ${m[1]}, which doesn't exist`);
+		}
 	}
 }
 

@@ -14,12 +14,21 @@
 	const { data }: PageProps = $props();
 
 	const { section, unit } = $derived(data);
-	const done = $derived(
-		unit.lessons.filter((l) => progress.isComplete(lessonKey(section.id, unit.id, l.id))).length
-	);
-	const current = $derived(
-		unit.lessons.find((l) => l.id === progress.currentLessonId(section.id, unit))
-	);
+	const done = $derived(countDone());
+	const current = $derived(currentLesson());
+
+	function countDone(): number {
+		let count = 0;
+		for (const lesson of unit.lessons) {
+			if (progress.isComplete(lessonKey(section.id, unit.id, lesson.id))) count++;
+		}
+		return count;
+	}
+
+	function currentLesson() {
+		const id = progress.currentLessonId(section.id, unit);
+		return unit.lessons.find((l) => l.id === id);
+	}
 </script>
 
 <Meta

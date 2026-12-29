@@ -19,6 +19,7 @@ export async function submitForm(kind: FormKind, data: Record<string, unknown>):
 			});
 			return true;
 		}
+
 		console.error('VITE_FORMSPREE_ID was not set when this build was made; form not sent.');
 		logPostHog('warn', 'form submission failed: no Formspree form id in build', {
 			submission_kind: kind,
@@ -27,6 +28,7 @@ export async function submitForm(kind: FormKind, data: Record<string, unknown>):
 		});
 		return false;
 	}
+
 	try {
 		const res = await fetch(`https://formspree.io/f/${formId}`, {
 			method: 'POST',

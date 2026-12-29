@@ -47,6 +47,7 @@ export function incompleteHint(exercise: Exercise): string | null {
 /** Fisher–Yates shuffle; never returns the original order for lists longer than one. */
 export function shuffle<T>(items: readonly T[], random = Math.random): T[] {
 	if (items.length < 2) return [...items];
+
 	let out: T[];
 	do {
 		out = [...items];
@@ -63,6 +64,7 @@ export function move<T>(items: readonly T[], index: number, direction: -1 | 1): 
 	const target = index + direction;
 	const out = [...items];
 	if (index < 0 || index >= out.length || target < 0 || target >= out.length) return out;
+
 	[out[index], out[target]] = [out[target], out[index]];
 	return out;
 }

@@ -29,3 +29,6 @@ Order the contents of `<script>` as follows:
 6. `$derived()`
 7. `onMount()`
 8. Functions
+
+### Version Control
+Do not commit
