@@ -1,0 +1,145 @@
+import type { Lesson, Verse } from '../../types';
+
+const gen1_2: Verse = {
+	ref: 'Genesis 1:2',
+	text: 'The earth was without form and void, and darkness was over the face of the deep. And the Spirit of God was hovering over the face of the waters.'
+};
+const gen1_3: Verse = {
+	ref: 'Genesis 1:3',
+	text: 'And God said, “Let there be light,” and there was light.'
+};
+const gen1_16: Verse = {
+	ref: 'Genesis 1:16',
+	text: 'And God made the two great lights—the greater light to rule the day and the lesser light to rule the night—and the stars.'
+};
+const gen1_20: Verse = {
+	ref: 'Genesis 1:20',
+	text: 'And God said, “Let the waters swarm with swarms of living creatures, and let birds fly above the earth across the expanse of the heavens.”'
+};
+const gen1_21: Verse = {
+	ref: 'Genesis 1:21',
+	text: 'So God created the great sea creatures and every living creature that moves, with which the waters swarm, according to their kinds, and every winged bird according to its kind. And God saw that it was good.'
+};
+const gen1_22: Verse = {
+	ref: 'Genesis 1:22',
+	text: 'And God blessed them, saying, “Be fruitful and multiply and fill the waters in the seas, and let birds multiply on the earth.”'
+};
+const gen1_23: Verse = {
+	ref: 'Genesis 1:23',
+	text: 'And there was evening and there was morning, the fifth day.'
+};
+const gen1_25: Verse = {
+	ref: 'Genesis 1:25',
+	text: 'And God made the beasts of the earth according to their kinds and the livestock according to their kinds, and everything that creeps on the ground according to its kind. And God saw that it was good.'
+};
+
+export const lesson: Lesson = {
+	id: 'god-fills-the-world',
+	title: 'God fills the world',
+	passage: 'Genesis 1:14–25',
+	illustration: 'dove',
+	story: [
+		{
+			// Genesis 1:14–19
+			id: 'sun-moon-and-stars',
+			title: 'Sun, moon and stars',
+			body: 'On the fourth day God made the sun to rule the day and the moon to rule the night. He made the stars too, more than anyone can count.',
+			verse: gen1_16,
+			illustration: 'world'
+		},
+		{
+			// Genesis 1:20–23
+			id: 'fish-and-birds',
+			title: 'Fish and birds',
+			body: 'On the fifth day God filled the seas with fish and great sea creatures, and the sky with birds. He blessed them and told them to multiply and fill the earth.',
+			verse: gen1_22,
+			illustration: 'dove'
+		},
+		{
+			// Genesis 1:24–25
+			id: 'animals-of-every-kind',
+			title: 'Animals of every kind',
+			body: 'On the sixth day God made animals to live on the land: cattle and sheep, creeping things and wild animals, each according to its kind.',
+			verse: gen1_25,
+			illustration: 'ark'
+		},
+		{
+			// Genesis 1:1–25
+			id: 'made-and-filled',
+			title: 'Made and filled',
+			body: 'Do you see the pattern? First God made the spaces: day and night, sky and sea, and land. Then he filled each one. God does everything with order and care.',
+			verse: gen1_2,
+			illustration: 'scroll'
+		}
+	],
+	exercises: [
+		{
+			id: 'c2-fourth-day',
+			type: 'mc',
+			prompt: 'What did God make on the fourth day?',
+			options: ['Fish and birds', 'The sun, the moon and the stars', 'Grass and trees'],
+			answer: 'The sun, the moon and the stars',
+			verse: gen1_16
+		},
+		{
+			id: 'c2-light-first',
+			type: 'truefalse',
+			statement: 'God made the fish and the birds before the light.',
+			answer: false,
+			verse: gen1_3,
+			explanation: 'God made the light on the first day, and the fish and the birds on the fifth.'
+		},
+		{
+			id: 'c2-kind',
+			type: 'fill',
+			prompt: 'Complete the sentence',
+			text: 'God made the animals, each according to its ___.',
+			options: ['kind', 'size', 'colour'],
+			answer: 'kind',
+			verse: gen1_25
+		},
+		{
+			id: 'c2-match',
+			type: 'match',
+			prompt: 'Match each space with what God filled it with',
+			pairs: [
+				['Sky by day and night', 'Sun, moon and stars'],
+				['Sea', 'Fish'],
+				['Air', 'Birds'],
+				['Land', 'Animals']
+			],
+			verse: gen1_20
+		},
+		{
+			id: 'c2-order',
+			type: 'order',
+			prompt: 'Put these in the order God made them',
+			items: ['Sun, moon and stars', 'Fish and birds', 'Animals on the land'],
+			verse: gen1_23
+		},
+		{
+			id: 'c2-rule',
+			type: 'mc',
+			prompt: 'What did God make the sun and the moon to do?',
+			options: ['Rule the day and the night', 'Make the sea warm', 'Wake up the animals'],
+			answer: 'Rule the day and the night',
+			verse: gen1_16
+		},
+		{
+			id: 'c2-blessed',
+			type: 'truefalse',
+			statement: 'God blessed the fish and the birds and told them to multiply.',
+			answer: true,
+			verse: gen1_22
+		},
+		{
+			id: 'c2-sea-creatures',
+			type: 'fill',
+			prompt: 'Complete the verse',
+			text: 'So God created the great sea ___ and every living creature that moves.',
+			options: ['creatures', 'waves', 'ships'],
+			answer: 'creatures',
+			verse: gen1_21
+		}
+	]
+};

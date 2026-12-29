@@ -1,0 +1,148 @@
+import type { Lesson, Verse } from '../../types';
+
+const gen1_1: Verse = {
+	ref: 'Genesis 1:1',
+	text: 'In the beginning, God created the heavens and the earth.'
+};
+const gen1_1_2: Verse = {
+	ref: 'Genesis 1:1–2',
+	text: 'In the beginning, God created the heavens and the earth. The earth was without form and void, and darkness was over the face of the deep. And the Spirit of God was hovering over the face of the waters.'
+};
+const gen1_3: Verse = {
+	ref: 'Genesis 1:3',
+	text: 'And God said, “Let there be light,” and there was light.'
+};
+const gen1_4: Verse = {
+	ref: 'Genesis 1:4',
+	text: 'And God saw that the light was good. And God separated the light from the darkness.'
+};
+const gen1_6: Verse = {
+	ref: 'Genesis 1:6',
+	text: 'And God said, “Let there be an expanse in the midst of the waters, and let it separate the waters from the waters.”'
+};
+const gen1_8: Verse = {
+	ref: 'Genesis 1:8',
+	text: 'And God called the expanse Heaven. And there was evening and there was morning, the second day.'
+};
+const gen1_10: Verse = {
+	ref: 'Genesis 1:10',
+	text: 'God called the dry land Earth, and the waters that were gathered together he called Seas. And God saw that it was good.'
+};
+const gen1_12: Verse = {
+	ref: 'Genesis 1:12',
+	text: 'The earth brought forth vegetation, plants yielding seed according to their own kinds, and trees bearing fruit in which is their seed, each according to its kind. And God saw that it was good.'
+};
+const gen1_13: Verse = {
+	ref: 'Genesis 1:13',
+	text: 'And there was evening and there was morning, the third day.'
+};
+
+export const lesson: Lesson = {
+	id: 'let-there-be-light',
+	title: 'Let there be light',
+	passage: 'Genesis 1:1–13',
+	illustration: 'world',
+	story: [
+		{
+			// Genesis 1:1–2
+			id: 'in-the-beginning',
+			title: 'In the beginning',
+			body: 'In the beginning, God created the heavens and the earth. Before anything else existed, there was God. At first the earth was dark and empty, covered with deep water.',
+			verse: gen1_1_2,
+			illustration: 'world'
+		},
+		{
+			// Genesis 1:3–5
+			id: 'let-there-be-light',
+			title: 'Let there be light',
+			body: 'Then God spoke: “Let there be light,” and there was light. God saw that the light was good. He called the light Day and the darkness Night. That was the first day.',
+			verse: gen1_3,
+			illustration: 'rainbow'
+		},
+		{
+			// Genesis 1:6–8
+			id: 'sky-and-sea',
+			title: 'Sky and sea',
+			body: 'On the second day God made the sky. He spread it out like a great dome, with the waters below and the clouds above.',
+			verse: gen1_6,
+			illustration: 'rain'
+		},
+		{
+			// Genesis 1:9–13
+			id: 'land-and-plants',
+			title: 'Land and plants',
+			body: 'On the third day God gathered the waters into seas, and dry land appeared. He filled it with grass, plants and trees full of fruit. And God saw that it was good.',
+			verse: gen1_12,
+			illustration: 'mountain'
+		}
+	],
+	exercises: [
+		{
+			id: 'c1-how-light',
+			type: 'mc',
+			prompt: 'How did God make the light?',
+			options: ['He lit a fire', 'He spoke: “Let there be light”', 'It was always there'],
+			answer: 'He spoke: “Let there be light”',
+			verse: gen1_3
+		},
+		{
+			id: 'c1-created',
+			type: 'fill',
+			prompt: 'Complete the verse',
+			text: 'In the beginning, God ___ the heavens and the earth.',
+			options: ['created', 'found', 'painted'],
+			answer: 'created',
+			verse: gen1_1
+		},
+		{
+			id: 'c1-dark-and-empty',
+			type: 'truefalse',
+			statement: 'At first the earth was dark, empty and covered with water.',
+			answer: true,
+			verse: gen1_1_2
+		},
+		{
+			id: 'c1-order',
+			type: 'order',
+			prompt: 'Put the first three days in order',
+			items: ['Light', 'Sky', 'Dry land and plants'],
+			verse: gen1_13
+		},
+		{
+			id: 'c1-match',
+			type: 'match',
+			prompt: 'Match what God named',
+			pairs: [
+				['The light', 'Day'],
+				['The darkness', 'Night'],
+				['The dry land', 'Earth'],
+				['The gathered waters', 'Seas']
+			],
+			verse: gen1_10
+		},
+		{
+			id: 'c1-light-good',
+			type: 'mc',
+			prompt: 'What did God see about the light?',
+			options: ['It was good', 'It was too bright', 'It was too small'],
+			answer: 'It was good',
+			verse: gen1_4
+		},
+		{
+			id: 'c1-god-first',
+			type: 'truefalse',
+			statement: 'Before anything was made, there was nothing at all, not even God.',
+			answer: false,
+			verse: gen1_1,
+			explanation: 'God was there before anything else. He made everything that exists.'
+		},
+		{
+			id: 'c1-second-day',
+			type: 'mc',
+			prompt: 'What did God make on the second day?',
+			options: ['The sky', 'The sun', 'The animals'],
+			answer: 'The sky',
+			verse: gen1_8
+		}
+	]
+};

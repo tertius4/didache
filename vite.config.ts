@@ -17,11 +17,6 @@ export default defineConfig({
 			adapter: adapter({ fallback: '404.html' }),
 			paths: {
 				relative: false
-			},
-			// While no unit is open (Noah was taken out to be redone), the unit and lesson routes have
-			// nothing to prerender. Warn instead of failing; set back to the default once a unit is open.
-			prerender: {
-				handleUnseenRoutes: 'warn'
 			}
 		})
 	],
