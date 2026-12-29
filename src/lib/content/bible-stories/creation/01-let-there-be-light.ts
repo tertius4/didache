@@ -24,9 +24,9 @@ const gen1_8: Verse = {
 	ref: 'Genesis 1:8',
 	text: 'And God called the expanse Heaven. And there was evening and there was morning, the second day.'
 };
-const gen1_10: Verse = {
-	ref: 'Genesis 1:10',
-	text: 'God called the dry land Earth, and the waters that were gathered together he called Seas. And God saw that it was good.'
+const gen1_9: Verse = {
+	ref: 'Genesis 1:9',
+	text: 'And God said, “Let the waters under the heavens be gathered together into one place, and let the dry land appear.” And it was so.'
 };
 const gen1_12: Verse = {
 	ref: 'Genesis 1:12',
@@ -115,16 +115,12 @@ export const lesson: Lesson = {
 			verse: gen1_13
 		},
 		{
-			id: 'c1-match',
-			type: 'match',
-			prompt: 'Match what God named',
-			pairs: [
-				['The light', 'Day'],
-				['The darkness', 'Night'],
-				['The dry land', 'Earth'],
-				['The gathered waters', 'Seas']
-			],
-			verse: gen1_10
+			id: 'c1-gathered-waters',
+			type: 'mc',
+			prompt: 'What happened when God gathered the waters together?',
+			options: ['Dry land appeared', 'It began to rain', 'The sun came out'],
+			answer: 'Dry land appeared',
+			verse: gen1_9
 		},
 		{
 			id: 'c1-light-good',
