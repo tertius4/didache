@@ -7,7 +7,6 @@ export const creation: Unit = {
 	id: 'creation',
 	title: 'Creation',
 	description: 'In the beginning God made everything, and it was very good. Genesis 1:1–2:3.',
-	// Placeholder icon until the real one arrives.
 	illustration: '/media/bible-stories/creation/icon.webp',
 	lessons: [letThereBeLight, godFillsTheWorld, veryGood]
 };
