@@ -45,6 +45,7 @@ export const lesson: Lesson = {
 	video: {
 		src: '/media/bible-stories/creation/let-there-be-light/video.mp4',
 		poster: '/media/bible-stories/creation/let-there-be-light/poster.webp',
+		captions: '/media/bible-stories/creation/let-there-be-light/captions.vtt',
 		duration: '0:44'
 	},
 	story: [

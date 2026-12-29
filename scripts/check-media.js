@@ -7,7 +7,8 @@
  *
  * The sizes come from lesson 1, which is the model for every lesson. To allow
  * a new kind of file, add a rule to RULES. No dependencies: it reads the
- * sizes straight from the WebP, PNG, JPEG and MP4 headers.
+ * sizes straight from the WebP, PNG, JPEG and MP4 headers; captions only need
+ * to be WebVTT.
  */
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -21,6 +22,7 @@ const content = join(root, 'src', 'lib', 'content');
 /** First matching rule wins. Paths are relative to static/media, with / separators. */
 const RULES = [
 	{ what: 'lesson video', match: /^[^/]+\/[^/]+\/[^/]+\/video\.mp4$/, size: [720, 1280] },
+	{ what: 'video captions', match: /^[^/]+\/[^/]+\/[^/]+\/captions\.vtt$/, vtt: true },
 	{ what: 'video poster', match: /^[^/]+\/[^/]+\/[^/]+\/poster\.webp$/, size: [900, 1600] },
 	{ what: 'story card', match: /^[^/]+\/[^/]+\/[^/]+\/[a-z0-9-]+\.webp$/, size: [1200, 900] },
 	{ what: 'unit icon', match: /^[^/]+\/[^/]+\/icon\.webp$/, square: true },
@@ -119,6 +121,11 @@ for (const path of files(media)) {
 	}
 	checked++;
 	if (rule.any) continue;
+	if (rule.vtt) {
+		if (!readFileSync(path, 'utf8').startsWith('WEBVTT'))
+			problems.push(`${rel}: ${rule.what} must start with WEBVTT`);
+		continue;
+	}
 	const size = sizeOf(path);
 	if (!size) {
 		problems.push(`${rel}: can't read its size (is it a real ${rel.split('.').pop()} file?)`);
