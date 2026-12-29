@@ -49,7 +49,7 @@ export const lesson: Lesson = {
 			// Genesis 1:28–30
 			id: 'fill-and-care',
 			title: 'Fill the earth and care for it',
-			body: 'God blessed them. He told them to have children and fill the earth, and to rule over it and care for every living thing. He gave them plants and fruit for food.',
+			body: 'God blessed them. He told them to have children, fill the earth, rule over it and care for every living thing. He gave them plants and fruit for food.',
 			verse: gen1_28,
 			image: '/media/bible-stories/creation/very-good/fill-and-care.webp'
 		},
