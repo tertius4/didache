@@ -44,8 +44,7 @@
 	<section>
 		<h2>What is this?</h2>
 		<p>
-			{mission} This is an early test version with one story, Noah and the Flood. If you enjoy it, let
-			us know and join the waitlist for more.
+			{mission} This is an early test version. If you enjoy it, let us know and join the waitlist for more.
 		</p>
 	</section>
 

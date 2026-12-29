@@ -117,7 +117,7 @@ export interface Unit {
 	id: string;
 	title: string;
 	description: string;
-	/** Image path under `static/`, e.g. `/media/bible-stories/noah/icon.webp`. */
+	/** Image path under `static/`, e.g. `/media/bible-stories/<unit>/icon.webp`. */
 	illustration?: string;
 	/** Shown on the journey but not open yet; has no lessons. */
 	comingSoon?: boolean;
