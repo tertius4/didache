@@ -12,18 +12,24 @@
 	let cameFromApp = $state(false);
 	afterNavigate(({ from }) => (cameFromApp = from !== null));
 
-	const fallback = $derived(
-		progress.seenIntro ? resolve('/learn/[section]', { section: sections[0].id }) : resolve('/')
-	);
+	const fallback = $derived(fallbackHref());
+
+	function fallbackHref() {
+		if (!progress.seenIntro) return resolve('/');
+
+		return resolve('/learn/[section]', { section: sections[0].id });
+	}
 
 	function back(e: MouseEvent) {
 		if (!cameFromApp) return;
+
 		e.preventDefault();
 		history.back();
 	}
 
 	function resetProgress() {
 		if (!confirm('Reset all your lesson progress on this device?')) return;
+
 		progress.reset();
 		goto(resolve('/'));
 	}
@@ -44,14 +50,17 @@
 	<section>
 		<h2>What is this?</h2>
 		<p>
-			{mission} This is an early test version. If you enjoy it, let us know and join the waitlist for more.
+			{mission} This is an early test version. If you enjoy it, let us know and join the waitlist for
+			more.
 		</p>
 	</section>
 
 	<section>
 		<h2>What we believe</h2>
 		<p>
-			We believe the Bible is God’s Word and that it speaks for itself. We try to make what Scripture says easier to understand, and we always point you back to the verses so you can see for yourself what God says.
+			We believe the Bible is God’s Word and that it speaks for itself. We try to make what
+			Scripture says easier to understand, and we always point you back to the verses so you can see
+			for yourself what God says.
 		</p>
 	</section>
 

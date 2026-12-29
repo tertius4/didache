@@ -5,8 +5,24 @@
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import Icon from '#lib/components/ui/Icon.svelte';
 
+	const cards = buildCards();
+
+	function buildCards() {
+		const list = [];
+		for (const section of sections) {
+			let open = 0;
+			for (const unit of section.units) {
+				if (!unit.comingSoon) open++;
+			}
+			const soon = section.units.length - open;
+			list.push({ section, open, summary: summary(open, soon) });
+		}
+		return list;
+	}
+
 	function summary(open: number, soon: number): string {
 		if (open === 0) return 'Coming soon';
+
 		const stories = `${open} ${open === 1 ? 'story' : 'stories'}`;
 		return soon ? `${stories} · ${soon} coming soon` : stories;
 	}
@@ -26,9 +42,7 @@
 	</p>
 
 	<ul class="grid gap-3">
-		{#each sections as section (section.id)}
-			{@const open = section.units.filter((u) => !u.comingSoon).length}
-			{@const soon = section.units.length - open}
+		{#each cards as { section, open, summary } (section.id)}
 			<li>
 				<a
 					class={[
@@ -50,7 +64,7 @@
 							{section.title}
 						</span>
 						<span class="line-clamp-2 text-sm text-foreground-muted">{section.description}</span>
-						<span class="text-sm small-caps text-foreground-muted">{summary(open, soon)}</span>
+						<span class="text-sm small-caps text-foreground-muted">{summary}</span>
 					</span>
 					<Icon name="chevron-right" size={16} class="text-foreground-muted" />
 				</a>

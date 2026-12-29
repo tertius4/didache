@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import { sheetBars } from './sheet-bars.svelte.ts';
 
 	interface Props {
@@ -15,7 +15,7 @@
 	 */
 	let placed = $state(false);
 
-	$effect(() => {
+	onMount(() => {
 		sheetBars.bottom = bar;
 		placed = true;
 		return () => {

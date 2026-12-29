@@ -22,21 +22,28 @@ export function tile(
 	return [
 		'block w-full cursor-pointer rounded-lg border font-medium transition-colors disabled:cursor-default',
 		layout,
-		correct
-			? 'border-success bg-success-soft ring-1 ring-success'
-			: wrong
-				? 'border-error bg-error-soft ring-1 ring-error'
-				: selected
-					? 'border-primary bg-primary-soft ring-1 ring-primary'
-					: paired
-						? 'border-(--pair) bg-[color-mix(in_srgb,var(--pair)_14%,var(--color-card))] ring-1 ring-(--pair)'
-						: 'border-border-strong bg-card enabled:hover:bg-card-hover'
+		tileColours({ selected, correct, wrong, paired })
 	];
 }
 
+/** Border and fill for a tile; results win over selection, and selection over pairing. */
+function tileColours({ selected, correct, wrong, paired }: TileState): string {
+	if (correct) return 'border-success bg-success-soft ring-1 ring-success';
+	if (wrong) return 'border-error bg-error-soft ring-1 ring-error';
+	if (selected) return 'border-primary bg-primary-soft ring-1 ring-primary';
+
+	if (paired) {
+		return 'border-(--pair) bg-[color-mix(in_srgb,var(--pair)_14%,var(--color-card))] ring-1 ring-(--pair)';
+	}
+
+	return 'border-border-strong bg-card enabled:hover:bg-card-hover';
+}
+
 /** A round, outlined icon link in a page header (feedback, about). */
-export const iconLink =
-	'grid size-10 place-items-center rounded-full border border-border-strong text-foreground-muted no-underline transition-colors hover:bg-card-hover hover:text-foreground';
+export const iconLink = [
+	'grid size-10 place-items-center rounded-full border border-border-strong',
+	'text-foreground-muted no-underline transition-colors hover:bg-card-hover hover:text-foreground'
+];
 
 /** A word/phrase chip in a word bank; `used` leaves an empty gap where it was. */
 export function chip(used = false) {

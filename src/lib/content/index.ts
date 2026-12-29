@@ -38,9 +38,11 @@ export function findLesson(
 ): LessonLocation | undefined {
 	const found = findUnit(sectionId, unitId);
 	if (!found) return undefined;
+
 	const { section, unit } = found;
 	const index = unit.lessons.findIndex((l) => l.id === lessonId);
 	if (index < 0) return undefined;
+
 	return {
 		section,
 		unit,

@@ -43,6 +43,7 @@ export class LessonSession {
 	get isRetry(): boolean {
 		const ex = this.current;
 		if (!ex) return false;
+
 		// While feedback is shown the current attempt has already been counted.
 		const earlier = (this.#attempts[ex.id] ?? 0) - (this.status === 'answering' ? 0 : 1);
 		return earlier > 0;
@@ -72,6 +73,7 @@ export class LessonSession {
 	/** Moves on after feedback has been shown. */
 	next(): void {
 		if (this.status === 'answering') return;
+
 		this.position++;
 		this.status = 'answering';
 	}

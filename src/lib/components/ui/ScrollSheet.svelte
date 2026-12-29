@@ -11,27 +11,34 @@
 
 	const { children }: Props = $props();
 
+	/** Text fades into the paper next to a bar, rather than being cut off at a hard line. */
+	const FADE = '0.75rem';
+	/** Scroll position of each page visited, for back/forward navigation. */
+	const positions: Record<string, number> = {};
+
 	let scroller = $state<HTMLDivElement>();
+
+	const fade = $derived(fadeMask());
 
 	/*
 	 * SvelteKit only manages window scrolling, so do it for the sheet: start new pages
 	 * at the top, and put back/forward navigation where it was.
 	 */
-	const positions: Record<string, number> = {};
-	const key = (url: URL) => url.pathname + url.search;
-
 	beforeNavigate(({ from }) => {
 		if (from && scroller) positions[key(from.url)] = scroller.scrollTop;
 	});
 
 	afterNavigate(({ to, type }) => {
 		if (!scroller || !to) return;
+
 		scroller.scrollTop = type === 'popstate' ? (positions[key(to.url)] ?? 0) : 0;
 	});
 
-	/** Text fades into the paper next to a bar, rather than being cut off at a hard line. */
-	const FADE = '0.75rem';
-	const fade = $derived.by(() => {
+	function key(url: URL): string {
+		return url.pathname + url.search;
+	}
+
+	function fadeMask(): string | undefined {
 		if (!sheetBars.top && !sheetBars.bottom) return undefined;
 
 		const stops: string[] = [];
@@ -39,7 +46,7 @@
 		if (sheetBars.bottom) stops.push(`#000 calc(100% - ${FADE})`, 'transparent');
 		else stops.push('#000');
 		return `linear-gradient(to bottom, ${stops.join(', ')})`;
-	});
+	}
 </script>
 
 <!--

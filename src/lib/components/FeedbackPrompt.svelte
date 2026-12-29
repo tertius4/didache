@@ -20,11 +20,13 @@
 	async function onsubmit(e: SubmitEvent) {
 		e.preventDefault();
 		if (!rating) return;
+
 		sendState = 'sending';
 		const ok = await submitForm('feedback', { rating, comment, ...context });
 		sendState = ok ? 'done' : 'error';
-		if (ok)
+		if (ok) {
 			track('feedback_submitted', { rating, has_comment: comment.trim().length > 0, ...context });
+		}
 	}
 </script>
 

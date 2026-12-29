@@ -59,7 +59,9 @@ describe('Progress', () => {
 		const p = new Progress(memoryStorage());
 		const open = unit.lessons.filter((l) => !l.comingSoon);
 		const soon = unit.lessons.find((l) => l.comingSoon)!;
-		for (const l of open) p.markComplete(lessonKey(section, unit.id, l.id));
+		for (const l of open) {
+			p.markComplete(lessonKey(section, unit.id, l.id));
+		}
 		expect(p.isUnlocked(section, unit, soon.id)).toBe(false);
 		expect(p.currentLessonId(section, unit)).toBeUndefined();
 		expect(p.isUnitComplete(section, unit)).toBe(false);

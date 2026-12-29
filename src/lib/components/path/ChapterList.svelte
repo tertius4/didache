@@ -13,14 +13,23 @@
 
 	const { sectionId, unit }: Props = $props();
 
-	const currentId = $derived(progress.currentLessonId(sectionId, unit));
+	const chapters = $derived(buildChapters());
+
+	function buildChapters() {
+		const currentId = progress.currentLessonId(sectionId, unit);
+		const list = [];
+		for (const lesson of unit.lessons) {
+			const complete = progress.isComplete(lessonKey(sectionId, unit.id, lesson.id));
+			const current = lesson.id === currentId;
+			const unlocked = progress.isUnlocked(sectionId, unit, lesson.id);
+			list.push({ lesson, complete, current, unlocked });
+		}
+		return list;
+	}
 </script>
 
 <ol class="divide-y divide-border border-y border-border">
-	{#each unit.lessons as lesson, i (lesson.id)}
-		{@const complete = progress.isComplete(lessonKey(sectionId, unit.id, lesson.id))}
-		{@const current = lesson.id === currentId}
-		{@const unlocked = progress.isUnlocked(sectionId, unit, lesson.id)}
+	{#each chapters as { lesson, complete, current, unlocked }, i (lesson.id)}
 		<li>
 			<svelte:element
 				this={unlocked ? 'a' : 'div'}

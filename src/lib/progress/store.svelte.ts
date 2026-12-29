@@ -27,6 +27,7 @@ export class Progress {
 	/** Reads saved progress from storage. Safe to call more than once. */
 	load(): void {
 		if (this.ready) return;
+
 		this.#load();
 		this.ready = true;
 	}
@@ -43,6 +44,7 @@ export class Progress {
 		const index = unit.lessons.findIndex((l) => l.id === lessonId);
 		if (index < 0 || unit.lessons[index].comingSoon) return false;
 		if (index === 0) return true;
+
 		return this.isComplete(lessonKey(sectionId, unit.id, unit.lessons[index - 1].id));
 	}
 
@@ -60,6 +62,7 @@ export class Progress {
 
 	markComplete(key: string): void {
 		if (this.isComplete(key)) return;
+
 		this.completed = [...this.completed, key];
 		this.#save();
 	}
@@ -79,6 +82,7 @@ export class Progress {
 		this.#migrateLegacy();
 		const raw = this.#storage.get(STORAGE_KEY);
 		if (!raw) return;
+
 		try {
 			const saved = JSON.parse(raw) as Partial<Saved>;
 			this.completed = Array.isArray(saved.completed) ? saved.completed.filter(isString) : [];
@@ -91,6 +95,7 @@ export class Progress {
 	#migrateLegacy(): void {
 		const legacy = this.#storage.get(LEGACY_STORAGE_KEY);
 		if (legacy === null) return;
+
 		if (this.#storage.get(STORAGE_KEY) === null) this.#storage.set(STORAGE_KEY, legacy);
 		this.#storage.remove(LEGACY_STORAGE_KEY);
 	}

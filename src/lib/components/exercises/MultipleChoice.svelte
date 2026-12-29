@@ -12,8 +12,10 @@
 
 	const { exercise, status, onanswer }: Props = $props();
 
-	const options = $derived(shuffle(exercise.options));
 	let selected = $state<string | null>(null);
+
+	const options = $derived(shuffle(exercise.options));
+	const locked = $derived(status !== 'answering');
 
 	function choose(option: string) {
 		selected = option;
@@ -32,7 +34,7 @@
 				correct: mine && status === 'correct',
 				wrong: mine && status === 'wrong'
 			})}
-			disabled={status !== 'answering'}
+			disabled={locked}
 			aria-pressed={mine}
 			onclick={() => choose(option)}
 		>
