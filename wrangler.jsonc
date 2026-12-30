@@ -11,7 +11,8 @@
 		// The Dev site, where new lessons are checked before they go live: npm run deploy:dev
 		"dev": {
 			"name": "didache-dev",
-			"workers_dev": true
+			"workers_dev": false,
+			"routes": [{ "pattern": "dev.didache.co.za", "custom_domain": true }]
 		}
 	}
 }

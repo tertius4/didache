@@ -60,7 +60,7 @@ npm run deploy
 
 New lessons go to the Dev site first, where Tom checks the text, questions and video:
 
-1. Add the lesson as usual, **without** `live: true`. Then `npm run deploy:dev` puts it on the Dev site, https://didache-dev.tertius-vanniekerk.workers.dev.
+1. Add the lesson as usual, **without** `live: true`. Then `npm run deploy:dev` puts it on the Dev site, https://dev.didache.co.za.
 2. Once Tom approves it, add `live: true` to the lesson and run `npm run deploy` for production.
 
 A production build leaves out every lesson without `live: true`, so several lessons can wait on Dev at once and production can still be deployed. A unit with no approved lessons shows as coming soon. The Dev site has a red banner, opens every lesson without the ones before it, sends no PostHog events and asks search engines not to index it.
