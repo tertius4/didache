@@ -111,6 +111,11 @@ export interface Lesson {
 	exercises: Exercise[];
 	/** Listed in its unit but not open yet, whatever the learner's progress. */
 	comingSoon?: boolean;
+	/**
+	 * Set only once Tom has approved the lesson on the Dev site. Without it the lesson is on Dev
+	 * (and in `npm run dev`) but left out of the production build.
+	 */
+	live?: boolean;
 }
 
 export interface Unit {

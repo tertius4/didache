@@ -1,9 +1,28 @@
+import { showsDevLessons } from '#lib/stage.ts';
 import type { Lesson, Section, Unit } from './types';
 import { bibleStories } from './bible-stories/section';
 import { theBigStory } from './the-big-story/section';
 import { christInAllScripture } from './christ-in-all-scripture/section';
 
-export const sections: Section[] = [bibleStories, theBigStory, christInAllScripture];
+const allSections: Section[] = [bibleStories, theBigStory, christInAllScripture];
+
+/** The unit as production shows it: only its approved lessons, or "coming soon" if none are. */
+function liveUnit(unit: Unit): Unit {
+	const lessons: Lesson[] = [];
+	for (const lesson of unit.lessons) {
+		if (lesson.live) lessons.push(lesson);
+	}
+	if (lessons.length === 0) return { ...unit, comingSoon: true, lessons };
+
+	return { ...unit, lessons };
+}
+
+function liveSection(section: Section): Section {
+	return { ...section, units: section.units.map(liveUnit) };
+}
+
+/** Every section; in a production build, lessons still waiting for approval are left out. */
+export const sections: Section[] = showsDevLessons ? allSections : allSections.map(liveSection);
 
 export function findSection(sectionId: string): Section | undefined {
 	return sections.find((s) => s.id === sectionId);

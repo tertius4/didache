@@ -1,4 +1,5 @@
 import type { PostHog } from 'posthog-js';
+import { isDevSite } from '#lib/stage.ts';
 
 const key = import.meta.env.VITE_POSTHOG_KEY;
 const host = import.meta.env.VITE_POSTHOG_HOST;
@@ -10,6 +11,8 @@ let pendingExceptions: Error[] = [];
 export function initAnalytics(): void {
 	// No recording from dev: events are only logged to the console (see track).
 	if (import.meta.env.DEV) return;
+	// Nor from the Dev site, so checking lessons there doesn't count as real use.
+	if (isDevSite) return;
 	if (typeof window === 'undefined' || pending) return;
 	if (!key || !host) return;
 

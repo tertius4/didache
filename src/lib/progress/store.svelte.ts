@@ -1,5 +1,6 @@
 import type { Unit } from '#lib/content/types.ts';
 import { lessonKey } from '#lib/content/index.ts';
+import { isDevSite } from '#lib/stage.ts';
 import { browserStorage, type KeyValueStorage } from './storage';
 
 const STORAGE_KEY = 'didache:progress:v1';
@@ -38,12 +39,13 @@ export class Progress {
 
 	/**
 	 * The first lesson of a unit is always open; each later lesson opens when the one before it
-	 * is complete. Coming-soon lessons stay locked.
+	 * is complete. Coming-soon lessons stay locked. On the Dev site every lesson is open, so a new
+	 * one can be checked straight away.
 	 */
 	isUnlocked(sectionId: string, unit: Unit, lessonId: string): boolean {
 		const index = unit.lessons.findIndex((l) => l.id === lessonId);
 		if (index < 0 || unit.lessons[index].comingSoon) return false;
-		if (index === 0) return true;
+		if (index === 0 || isDevSite) return true;
 
 		return this.isComplete(lessonKey(sectionId, unit.id, unit.lessons[index - 1].id));
 	}

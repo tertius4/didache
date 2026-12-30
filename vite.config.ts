@@ -17,6 +17,11 @@ export default defineConfig({
 			adapter: adapter({ fallback: '404.html' }),
 			paths: {
 				relative: false
+			},
+			prerender: {
+				// The lesson routes list their own entries; with no approved lessons yet, a
+				// production build has none, which is fine.
+				handleUnseenRoutes: 'warn'
 			}
 		})
 	],

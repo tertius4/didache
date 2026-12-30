@@ -15,7 +15,8 @@
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run",
 		"check:media": "node scripts/check-media.js",
-		"deploy": "npm run check:media && npm run build && wrangler deploy"
+		"deploy": "npm run check:media && npm run build && wrangler deploy",
+		"deploy:dev": "npm run check:media && vite build --mode dev && wrangler deploy --env dev"
 	},
 	"devDependencies": {
 		"@capacitor/cli": "^7.6.9",

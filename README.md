@@ -12,15 +12,16 @@ cp .env.example .env   # PostHog + Formspree keys and the site URL; empty = disa
 npm run dev
 ```
 
-| Command          | What it does                                           |
-| ---------------- | ------------------------------------------------------ |
-| `npm run dev`    | Dev server                                             |
-| `npm run build`  | Static build into `build/` (every route prerendered)   |
-| `npm run deploy` | Build, then `wrangler deploy` to the Cloudflare Worker |
-| `npm test`       | Unit tests (engine, progress, content integrity)       |
-| `npm run check`  | Type check                                             |
-| `npm run lint`   | Prettier + ESLint                                      |
-| `npx cap sync`   | Copy `build/` into native projects (once added)        |
+| Command              | What it does                                           |
+| -------------------- | ------------------------------------------------------ |
+| `npm run dev`        | Dev server                                             |
+| `npm run build`      | Static build into `build/` (every route prerendered)   |
+| `npm run deploy`     | Build, then `wrangler deploy` to the Cloudflare Worker |
+| `npm run deploy:dev` | Build with every lesson, then deploy to the Dev site   |
+| `npm test`           | Unit tests (engine, progress, content integrity)       |
+| `npm run check`      | Type check                                             |
+| `npm run lint`       | Prettier + ESLint                                      |
+| `npx cap sync`       | Copy `build/` into native projects (once added)        |
 
 To add a native app later: `npx cap add android` (or `ios`), then `npm run build && npx cap sync`.
 
@@ -54,6 +55,15 @@ Lessons unlock in order within a unit. Progress is stored in `localStorage` behi
 npx wrangler login   # once
 npm run deploy
 ```
+
+### Dev site and approving lessons
+
+New lessons go to the Dev site first, where Tom checks the text, questions and video:
+
+1. Add the lesson as usual, **without** `live: true`. Then `npm run deploy:dev` puts it on the Dev site, https://didache-dev.tertius-vanniekerk.workers.dev.
+2. Once Tom approves it, add `live: true` to the lesson and run `npm run deploy` for production.
+
+A production build leaves out every lesson without `live: true`, so several lessons can wait on Dev at once and production can still be deployed. A unit with no approved lessons shows as coming soon. The Dev site has a red banner, opens every lesson without the ones before it, sends no PostHog events and asks search engines not to index it.
 
 `VITE_SITE_URL` (for example `https://didache.co.za`) is used for canonical and Open Graph URLs. The Worker serves `build/` as static assets, with `404.html` for unknown paths (see [wrangler.jsonc](wrangler.jsonc)).
 
