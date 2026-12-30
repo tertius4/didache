@@ -27,4 +27,6 @@ export type IconName =
 	| 'scroll'
 	| 'list'
 	| 'star'
-	| 'share-nodes';
+	| 'share-nodes'
+	| 'expand'
+	| 'compress';

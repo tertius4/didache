@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
+	import { flip } from 'svelte/animate';
+	import { prefersReducedMotion } from 'svelte/motion';
 	import type { OrderExercise } from '#lib/content/types.ts';
 	import type { Status } from '#lib/lesson/engine.svelte.ts';
 	import { tile } from '#lib/components/ui/classes.ts';
@@ -22,6 +24,7 @@
 	// The list is always a complete answer, so it starts shuffled and is already answerable.
 	let order = $state(untrack(() => shuffle(exercise.items)));
 	const locked = $derived(status !== 'answering');
+	const flipDuration = $derived(prefersReducedMotion.current ? 0 : 250);
 
 	onMount(() => onanswer(order));
 
@@ -38,7 +41,7 @@
 
 <ol class="mt-5 grid list-decimal gap-2 pl-7 font-display text-lg text-foreground-muted">
 	{#each order as item, i (item)}
-		<li>
+		<li animate:flip={{ duration: flipDuration }}>
 			<div
 				class={[
 					tile(
