@@ -32,7 +32,7 @@
 	<div
 		class="fixed top-0 left-1/2 z-50 -translate-x-1/2 rounded-b-md bg-error-600 px-3 py-0.5 text-xs font-semibold text-neutral-50"
 	>
-		Dev site: lessons waiting for approval
+		Dev site
 	</div>
 {/if}
 
