@@ -33,8 +33,7 @@ export const lesson: Lesson = {
 	video: {
 		src: '/media/bible-stories/creation/very-good/video.mp4',
 		poster: '/media/bible-stories/creation/very-good/poster.webp',
-		captions: '/media/bible-stories/creation/very-good/captions.vtt',
-		duration: '0:46'
+		duration: '0:47'
 	},
 	story: [
 		{

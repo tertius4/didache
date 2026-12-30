@@ -26,6 +26,11 @@ export const lesson: Lesson = {
 	title: 'The serpent’s lie',
 	passage: 'Genesis 3:1–7',
 	illustration: 'vineyard',
+	video: {
+		src: '/media/bible-stories/adam-and-eve/the-serpents-lie/video.mp4',
+		poster: '/media/bible-stories/adam-and-eve/the-serpents-lie/poster.webp',
+		duration: '0:42'
+	},
 	story: [
 		{
 			// Genesis 3:1
@@ -33,7 +38,7 @@ export const lesson: Lesson = {
 			title: 'Did God say?',
 			body: 'The serpent was more crafty than any other animal. It asked the woman, “Did God actually say, ‘You shall not eat of any tree in the garden’?”',
 			verse: gen3_1,
-			illustration: 'vineyard'
+			image: '/media/bible-stories/adam-and-eve/the-serpents-lie/did-god-say.webp'
 		},
 		{
 			// Genesis 3:2–5
@@ -41,7 +46,7 @@ export const lesson: Lesson = {
 			title: 'You will not die',
 			body: 'Eve said they must not eat from that one tree, or they would die. “You will not surely die,” said the serpent. It made God sound like he was keeping something good from them.',
 			verse: gen3_4_5,
-			illustration: 'scroll'
+			image: '/media/bible-stories/adam-and-eve/the-serpents-lie/you-will-not-die.webp'
 		},
 		{
 			// Genesis 3:6
@@ -49,7 +54,7 @@ export const lesson: Lesson = {
 			title: 'She took and ate',
 			body: 'The fruit looked good and beautiful. Eve took it and ate, and she gave some to Adam, who was with her, and he ate too.',
 			verse: gen3_6,
-			illustration: 'vineyard'
+			image: '/media/bible-stories/adam-and-eve/the-serpents-lie/she-took-and-ate.webp'
 		},
 		{
 			// Genesis 3:7
@@ -57,7 +62,7 @@ export const lesson: Lesson = {
 			title: 'Their eyes were opened',
 			body: 'At once their eyes were opened. They knew they had done wrong, and for the first time they felt ashamed. They sewed fig leaves together to cover themselves.',
 			verse: gen3_7,
-			illustration: 'cloak'
+			image: '/media/bible-stories/adam-and-eve/the-serpents-lie/eyes-opened.webp'
 		}
 	],
 	exercises: [

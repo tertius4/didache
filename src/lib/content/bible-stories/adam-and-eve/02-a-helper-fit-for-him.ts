@@ -26,6 +26,11 @@ export const lesson: Lesson = {
 	title: 'A helper fit for him',
 	passage: 'Genesis 2:18–25',
 	illustration: 'dove',
+	video: {
+		src: '/media/bible-stories/adam-and-eve/a-helper-fit-for-him/video.mp4',
+		poster: '/media/bible-stories/adam-and-eve/a-helper-fit-for-him/poster.webp',
+		duration: '0:41'
+	},
 	story: [
 		{
 			// Genesis 2:18
@@ -33,7 +38,7 @@ export const lesson: Lesson = {
 			title: 'Not good to be alone',
 			body: 'Everything God made was good, but one thing was not good. “It is not good that the man should be alone,” God said. “I will make him a helper fit for him.”',
 			verse: gen2_18,
-			illustration: 'world'
+			image: '/media/bible-stories/adam-and-eve/a-helper-fit-for-him/not-good-alone.webp'
 		},
 		{
 			// Genesis 2:19–20
@@ -41,7 +46,7 @@ export const lesson: Lesson = {
 			title: 'Naming the animals',
 			body: 'God brought all the animals to Adam, and Adam gave each one its name. But among all the animals, there was no one like him.',
 			verse: gen2_20,
-			illustration: 'ark'
+			image: '/media/bible-stories/adam-and-eve/a-helper-fit-for-him/naming-the-animals.webp'
 		},
 		{
 			// Genesis 2:21–22
@@ -49,7 +54,7 @@ export const lesson: Lesson = {
 			title: 'Made from his rib',
 			body: 'God made Adam fall into a deep sleep. He took one of his ribs and made a woman from it. Then God brought her to the man.',
 			verse: gen2_22,
-			illustration: 'cloak'
+			image: '/media/bible-stories/adam-and-eve/a-helper-fit-for-him/made-from-his-rib.webp'
 		},
 		{
 			// Genesis 2:23–25
@@ -57,7 +62,7 @@ export const lesson: Lesson = {
 			title: 'Bone of my bones',
 			body: 'Adam was overjoyed. “At last! Bone of my bones and flesh of my flesh!” God joined them as husband and wife, and they were together with nothing to be ashamed of.',
 			verse: gen2_23,
-			illustration: 'dove'
+			image: '/media/bible-stories/adam-and-eve/a-helper-fit-for-him/bone-of-my-bones.webp'
 		}
 	],
 	exercises: [

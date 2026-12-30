@@ -34,6 +34,11 @@ export const lesson: Lesson = {
 	title: 'Where are you?',
 	passage: 'Genesis 3:8–13',
 	illustration: 'vineyard',
+	video: {
+		src: '/media/bible-stories/adam-and-eve/where-are-you/video.mp4',
+		poster: '/media/bible-stories/adam-and-eve/where-are-you/poster.webp',
+		duration: '0:32'
+	},
 	story: [
 		{
 			// Genesis 3:8
@@ -41,7 +46,7 @@ export const lesson: Lesson = {
 			title: 'Hiding',
 			body: 'In the cool of the day, Adam and Eve heard the sound of the LORD God walking in the garden. Instead of running to him, they hid among the trees.',
 			verse: gen3_8,
-			illustration: 'vineyard'
+			image: '/media/bible-stories/adam-and-eve/where-are-you/hiding.webp'
 		},
 		{
 			// Genesis 3:9–10
@@ -49,7 +54,7 @@ export const lesson: Lesson = {
 			title: 'Where are you?',
 			body: 'God called to Adam, “Where are you?” God knew where he was. He was giving Adam the chance to come out. Adam said, “I was afraid, so I hid.”',
 			verse: gen3_9,
-			illustration: 'scroll'
+			image: '/media/bible-stories/adam-and-eve/where-are-you/where-are-you.webp'
 		},
 		{
 			// Genesis 3:11–13
@@ -57,7 +62,7 @@ export const lesson: Lesson = {
 			title: 'Blaming',
 			body: '“Did you eat from the tree?” God asked. Adam blamed the woman. The woman blamed the serpent. No one said, “I did it. I’m sorry.”',
 			verse: gen3_12_13,
-			illustration: 'cloak'
+			image: '/media/bible-stories/adam-and-eve/where-are-you/blaming.webp'
 		}
 	],
 	exercises: [

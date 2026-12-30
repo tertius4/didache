@@ -41,8 +41,7 @@ export const lesson: Lesson = {
 	video: {
 		src: '/media/bible-stories/creation/god-fills-the-world/video.mp4',
 		poster: '/media/bible-stories/creation/god-fills-the-world/poster.webp',
-		captions: '/media/bible-stories/creation/god-fills-the-world/captions.vtt',
-		duration: '0:43'
+		duration: '0:44'
 	},
 	story: [
 		{

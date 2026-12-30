@@ -30,6 +30,11 @@ export const lesson: Lesson = {
 	title: 'The garden of Eden',
 	passage: 'Genesis 2:4–17',
 	illustration: 'vineyard',
+	video: {
+		src: '/media/bible-stories/adam-and-eve/the-garden-of-eden/video.mp4',
+		poster: '/media/bible-stories/adam-and-eve/the-garden-of-eden/poster.webp',
+		duration: '0:43'
+	},
 	story: [
 		{
 			// Genesis 2:7
@@ -37,7 +42,7 @@ export const lesson: Lesson = {
 			title: 'From the dust',
 			body: 'God formed the first man from the dust of the ground. Then he breathed into him the breath of life, and the man became a living person. His name was Adam.',
 			verse: gen2_7,
-			illustration: 'world'
+			image: '/media/bible-stories/adam-and-eve/the-garden-of-eden/from-the-dust.webp'
 		},
 		{
 			// Genesis 2:8–10
@@ -45,7 +50,7 @@ export const lesson: Lesson = {
 			title: 'A garden in Eden',
 			body: 'God planted a garden in Eden, full of trees that were beautiful and good for food. A river flowed through it to water the garden.',
 			verse: gen2_8,
-			illustration: 'vineyard'
+			image: '/media/bible-stories/adam-and-eve/the-garden-of-eden/a-garden-in-eden.webp'
 		},
 		{
 			// Genesis 2:9
@@ -53,7 +58,7 @@ export const lesson: Lesson = {
 			title: 'Two trees',
 			body: 'In the middle of the garden stood two special trees: the tree of life, and the tree of the knowledge of good and evil.',
 			verse: gen2_9,
-			illustration: 'mountain'
+			image: '/media/bible-stories/adam-and-eve/the-garden-of-eden/two-trees.webp'
 		},
 		{
 			// Genesis 2:15–17
@@ -61,7 +66,7 @@ export const lesson: Lesson = {
 			title: 'Work it and keep it',
 			body: 'God put Adam in the garden to work it and keep it. “You may eat from every tree,” God said, “but not from the tree of the knowledge of good and evil. If you eat from it, you will die.”',
 			verse: gen2_16_17,
-			illustration: 'scroll'
+			image: '/media/bible-stories/adam-and-eve/the-garden-of-eden/work-and-keep.webp'
 		}
 	],
 	exercises: [

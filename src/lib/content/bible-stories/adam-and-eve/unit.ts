@@ -10,7 +10,6 @@ export const adamAndEve: Unit = {
 	id: 'adam-and-eve',
 	title: 'Adam and Eve',
 	description: 'The garden, the serpent and the first sin. Genesis 2:4–3:24.',
-	// Placeholder icon until the real one arrives.
 	illustration: '/media/bible-stories/adam-and-eve/icon.webp',
 	lessons: [
 		theGardenOfEden,

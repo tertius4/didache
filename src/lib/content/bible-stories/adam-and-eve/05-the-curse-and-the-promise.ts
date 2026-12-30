@@ -30,6 +30,11 @@ export const lesson: Lesson = {
 	title: 'The curse and the promise',
 	passage: 'Genesis 3:14–21',
 	illustration: 'scroll',
+	video: {
+		src: '/media/bible-stories/adam-and-eve/the-curse-and-the-promise/video.mp4',
+		poster: '/media/bible-stories/adam-and-eve/the-curse-and-the-promise/poster.webp',
+		duration: '0:41'
+	},
 	story: [
 		{
 			// Genesis 3:14
@@ -37,7 +42,7 @@ export const lesson: Lesson = {
 			title: 'The serpent is cursed',
 			body: 'God cursed the serpent. From now on it would crawl on its belly and eat dust all the days of its life.',
 			verse: gen3_14,
-			illustration: 'world'
+			image: '/media/bible-stories/adam-and-eve/the-curse-and-the-promise/cursed-serpent.webp'
 		},
 		{
 			// Genesis 3:15
@@ -45,7 +50,7 @@ export const lesson: Lesson = {
 			title: 'The first promise',
 			body: 'Then God made a promise. One day a child of the woman would crush the serpent’s head, even though his heel would be bruised. That child is Jesus.',
 			verse: gen3_15,
-			illustration: 'rainbow'
+			image: '/media/bible-stories/adam-and-eve/the-curse-and-the-promise/the-first-promise.webp'
 		},
 		{
 			// Genesis 3:16–19
@@ -53,7 +58,7 @@ export const lesson: Lesson = {
 			title: 'Thorns and dust',
 			body: 'Sin brought pain into the world. Work would be hard, the ground would grow thorns, and one day Adam would die and return to the dust he came from.',
 			verse: gen3_19,
-			illustration: 'mountain'
+			image: '/media/bible-stories/adam-and-eve/the-curse-and-the-promise/thorns-and-dust.webp'
 		},
 		{
 			// Genesis 3:20–21
@@ -61,7 +66,7 @@ export const lesson: Lesson = {
 			title: 'Clothes of skin',
 			body: 'Adam named his wife Eve, because she would be the mother of all living. And God, in his kindness, made clothes of skin for them and clothed them.',
 			verse: gen3_21,
-			illustration: 'cloak'
+			image: '/media/bible-stories/adam-and-eve/the-curse-and-the-promise/garments-of-skin.webp'
 		}
 	],
 	exercises: [
