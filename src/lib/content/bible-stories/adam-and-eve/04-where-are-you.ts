@@ -42,6 +42,7 @@ export const lesson: Lesson = {
 	id: 'where-are-you',
 	title: 'Where are you?',
 	passage: 'Genesis 3:8–13',
+	live: true,
 	illustration: 'vineyard',
 	video: {
 		src: '/media/bible-stories/adam-and-eve/where-are-you/video.mp4',

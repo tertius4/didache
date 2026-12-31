@@ -34,6 +34,7 @@ export const lesson: Lesson = {
 	id: 'east-of-eden',
 	title: 'East of Eden',
 	passage: 'Genesis 3:22–24',
+	live: true,
 	illustration: 'mountain',
 	video: {
 		src: '/media/bible-stories/adam-and-eve/east-of-eden/video.mp4',

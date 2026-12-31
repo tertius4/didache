@@ -46,6 +46,7 @@ export const lesson: Lesson = {
 	id: 'let-there-be-light',
 	title: 'Let there be light',
 	passage: 'Genesis 1:1–13',
+	live: true,
 	illustration: 'world',
 	video: {
 		src: '/media/bible-stories/creation/let-there-be-light/video.mp4',

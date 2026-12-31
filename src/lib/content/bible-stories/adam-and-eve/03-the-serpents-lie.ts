@@ -38,6 +38,7 @@ export const lesson: Lesson = {
 	id: 'the-serpents-lie',
 	title: 'The serpent’s lie',
 	passage: 'Genesis 3:1–7',
+	live: true,
 	illustration: 'vineyard',
 	video: {
 		src: '/media/bible-stories/adam-and-eve/the-serpents-lie/video.mp4',

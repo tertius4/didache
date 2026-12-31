@@ -42,6 +42,7 @@ export const lesson: Lesson = {
 	id: 'god-fills-the-world',
 	title: 'God fills the world',
 	passage: 'Genesis 1:14–25',
+	live: true,
 	illustration: 'dove',
 	video: {
 		src: '/media/bible-stories/creation/god-fills-the-world/video.mp4',

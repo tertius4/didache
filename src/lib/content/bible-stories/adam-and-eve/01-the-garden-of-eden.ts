@@ -34,6 +34,7 @@ export const lesson: Lesson = {
 	id: 'the-garden-of-eden',
 	title: 'The garden of Eden',
 	passage: 'Genesis 2:4–17',
+	live: true,
 	illustration: 'vineyard',
 	video: {
 		src: '/media/bible-stories/adam-and-eve/the-garden-of-eden/video.mp4',

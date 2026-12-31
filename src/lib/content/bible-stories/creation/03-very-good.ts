@@ -38,6 +38,7 @@ export const lesson: Lesson = {
 	id: 'very-good',
 	title: 'Very good',
 	passage: 'Genesis 1:26–2:3',
+	live: true,
 	illustration: 'scroll',
 	video: {
 		src: '/media/bible-stories/creation/very-good/video.mp4',

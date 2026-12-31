@@ -30,6 +30,7 @@ export const lesson: Lesson = {
 	id: 'a-helper-fit-for-him',
 	title: 'A helper fit for him',
 	passage: 'Genesis 2:18–25',
+	live: true,
 	illustration: 'dove',
 	video: {
 		src: '/media/bible-stories/adam-and-eve/a-helper-fit-for-him/video.mp4',

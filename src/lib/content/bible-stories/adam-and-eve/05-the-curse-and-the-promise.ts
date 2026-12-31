@@ -46,6 +46,7 @@ export const lesson: Lesson = {
 	id: 'the-curse-and-the-promise',
 	title: 'The curse and the promise',
 	passage: 'Genesis 3:14–21',
+	live: true,
 	illustration: 'scroll',
 	video: {
 		src: '/media/bible-stories/adam-and-eve/the-curse-and-the-promise/video.mp4',
