@@ -27,6 +27,7 @@
 	let exitTimer: ReturnType<typeof setTimeout> | undefined;
 	let started = false;
 	let root: HTMLDivElement;
+	let video = $state<HTMLVideoElement>();
 	/** Whether the browser's own full screen is on, as opposed to only hiding the app's controls. */
 	let nativeFullscreen = false;
 
@@ -46,9 +47,25 @@
 
 	onMount(() => leaveNativeFullscreen);
 
+	/**
+	 * Plays and pauses the element directly rather than through `bind:paused`, which rethrows a
+	 * rejected play(). A tap on pause, Read story or close while the video is still starting
+	 * interrupts play() on purpose, so that AbortError is expected and not logged.
+	 * https://developer.chrome.com/blog/play-request-was-interrupted
+	 */
 	function toggle() {
-		if (ended) currentTime = 0;
-		paused = !paused;
+		if (!video) return;
+
+		if (ended) video.currentTime = 0;
+		if (video.paused) {
+			video.play().catch((error: unknown) => {
+				if (!(error instanceof DOMException && error.name === 'AbortError')) console.error(error);
+			});
+		} else {
+			video.pause();
+		}
+		// play() clears `paused` at once, before the play event fires.
+		paused = video.paused;
 		flash = paused ? 'pause' : 'play';
 		clearTimeout(flashTimer);
 		flashTimer = setTimeout(() => (flash = null), 500);
@@ -103,6 +120,7 @@
 	}
 
 	function handlePlay() {
+		paused = false;
 		if (started) return;
 
 		started = true;
@@ -189,12 +207,13 @@
 					poster={lesson.video.poster}
 					playsinline
 					preload="metadata"
-					bind:paused
+					bind:this={video}
 					bind:ended
 					bind:muted
 					bind:currentTime
 					bind:duration
 					onplay={handlePlay}
+					onpause={() => (paused = true)}
 					{onended}
 				>
 					{#if lesson.video.captions}
