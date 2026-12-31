@@ -25,9 +25,9 @@ const gen3_21: Verse = {
 	text: 'And the LORD God made for Adam and for his wife garments of skins and clothed them.'
 };
 
-const gen3_15_1john3_8: Verse = {
-	ref: 'Genesis 3:15; 1 John 3:8',
-	text: '“…he shall bruise your head, and you shall bruise his heel.” … The reason the Son of God appeared was to destroy the works of the devil.'
+const jesus_crushes_serpent: Verse = {
+	ref: 'Genesis 3:15; Luke 1:31; Revelation 12:9; 1 John 3:8',
+	text: '“…he shall bruise your head, and you shall bruise his heel.” … “…you will conceive in your womb and bear a son, and you shall call his name Jesus.” … that ancient serpent, who is called the devil… The reason the Son of God appeared was to destroy the works of the devil.'
 };
 const gen3_15_21: Verse = {
 	ref: 'Genesis 3:15, 21',
@@ -93,7 +93,7 @@ export const lesson: Lesson = {
 			prompt: 'Who is the child of the woman who would crush the serpent’s head?',
 			options: ['Adam', 'Noah', 'Jesus'],
 			answer: 'Jesus',
-			verse: gen3_15_1john3_8
+			verse: jesus_crushes_serpent
 		},
 		{
 			id: 'a5-kindly',
