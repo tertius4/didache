@@ -20,9 +20,14 @@ const gen2_16_17: Verse = {
 	ref: 'Genesis 2:16–17',
 	text: 'And the LORD God commanded the man, saying, “You may surely eat of every tree of the garden, but of the tree of the knowledge of good and evil you shall not eat, for in the day that you eat of it you shall surely die.”'
 };
-const gen2_10: Verse = {
-	ref: 'Genesis 2:10',
-	text: 'A river flowed out of Eden to water the garden, and there it divided and became four rivers.'
+
+const gen2_8_3_22: Verse = {
+	ref: 'Genesis 2:8–17; 3:22',
+	text: 'And the LORD God planted a garden in Eden… A river flowed out of Eden to water the garden… “…but of the tree of the knowledge of good and evil you shall not eat…” … “…lest he reach out his hand and take also of the tree of life and eat, and live forever—”'
+};
+const gen2_7_15: Verse = {
+	ref: 'Genesis 2:7–15',
+	text: 'then the LORD God formed the man of dust from the ground and breathed into his nostrils the breath of life, and the man became a living creature. And the LORD God planted a garden in Eden, in the east… The LORD God took the man and put him in the garden of Eden to work it and keep it.'
 };
 
 export const lesson: Lesson = {
@@ -105,7 +110,7 @@ export const lesson: Lesson = {
 				['The tree of the knowledge of good and evil', 'The one tree Adam must not eat from'],
 				['The river', 'Watered the garden']
 			],
-			verse: gen2_10
+			verse: gen2_8_3_22
 		},
 		{
 			id: 'a1-why-garden',
@@ -144,7 +149,7 @@ export const lesson: Lesson = {
 				'God plants a garden in Eden',
 				'God puts Adam in the garden to work it'
 			],
-			verse: gen2_8
+			verse: gen2_7_15
 		}
 	]
 };

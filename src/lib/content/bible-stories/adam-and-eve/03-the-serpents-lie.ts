@@ -21,6 +21,19 @@ const gen3_7: Verse = {
 	text: 'Then the eyes of both were opened, and they knew that they were naked. And they sewed fig leaves together and made themselves loincloths.'
 };
 
+const gen3_1_7: Verse = {
+	ref: 'Genesis 3:1–7',
+	text: 'He said to the woman, “Did God actually say…?” … But the serpent said to the woman, “You will not surely die.” … she took of its fruit and ate, and she also gave some to her husband who was with her, and he ate. … And they sewed fig leaves together and made themselves loincloths.'
+};
+const gen3_4_7: Verse = {
+	ref: 'Genesis 3:4–7',
+	text: 'But the serpent said to the woman, “You will not surely die.” … she took of its fruit and ate, and she also gave some to her husband who was with her, and he ate. … And they sewed fig leaves together and made themselves loincloths.'
+};
+const gen2_17_3_4: Verse = {
+	ref: 'Genesis 2:17; 3:4',
+	text: '“…of the tree of the knowledge of good and evil you shall not eat, for in the day that you eat of it you shall surely die.” … But the serpent said to the woman, “You will not surely die.”'
+};
+
 export const lesson: Lesson = {
 	id: 'the-serpents-lie',
 	title: 'The serpent’s lie',
@@ -106,7 +119,7 @@ export const lesson: Lesson = {
 				'Adam eats the fruit',
 				'They cover themselves with fig leaves'
 			],
-			verse: gen3_7
+			verse: gen3_1_7
 		},
 		{
 			id: 'a3-match',
@@ -118,7 +131,7 @@ export const lesson: Lesson = {
 				['Adam', 'Ate the fruit she gave him'],
 				['Adam and Eve', 'Sewed fig leaves together']
 			],
-			verse: gen3_6
+			verse: gen3_4_7
 		},
 		{
 			id: 'a3-fig-leaves',
@@ -133,7 +146,7 @@ export const lesson: Lesson = {
 			type: 'truefalse',
 			statement: 'The serpent told Eve the truth about God.',
 			answer: false,
-			verse: gen3_4,
+			verse: gen2_17_3_4,
 			explanation: 'The serpent lied. God had said they would die if they ate from that tree.'
 		},
 		{

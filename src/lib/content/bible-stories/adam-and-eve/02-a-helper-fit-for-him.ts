@@ -21,6 +21,11 @@ const gen2_23: Verse = {
 	text: 'Then the man said, “This at last is bone of my bones and flesh of my flesh; she shall be called Woman, because she was taken out of Man.”'
 };
 
+const gen2_18_22: Verse = {
+	ref: 'Genesis 2:18–22',
+	text: 'Then the LORD God said, “It is not good that the man should be alone…” … The man gave names to all livestock and to the birds of the heavens and to every beast of the field. … So the LORD God caused a deep sleep to fall upon the man… And the rib that the LORD God had taken from the man he made into a woman and brought her to the man.'
+};
+
 export const lesson: Lesson = {
 	id: 'a-helper-fit-for-him',
 	title: 'A helper fit for him',
@@ -100,7 +105,7 @@ export const lesson: Lesson = {
 				'God makes Adam fall asleep',
 				'God brings the woman to Adam'
 			],
-			verse: gen2_22
+			verse: gen2_18_22
 		},
 		{
 			id: 'a2-adam-said',

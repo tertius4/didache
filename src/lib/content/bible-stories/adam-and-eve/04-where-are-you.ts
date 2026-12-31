@@ -24,9 +24,18 @@ const gen3_12_13: Verse = {
 	ref: 'Genesis 3:12–13',
 	text: 'The man said, “The woman whom you gave to be with me, she gave me fruit of the tree, and I ate.” Then the LORD God said to the woman, “What is this that you have done?” The woman said, “The serpent deceived me, and I ate.”'
 };
-const psa139_7: Verse = {
-	ref: 'Psalm 139:7',
-	text: 'Where shall I go from your Spirit? Or where shall I flee from your presence?'
+
+const heb4_13: Verse = {
+	ref: 'Hebrews 4:13',
+	text: 'And no creature is hidden from his sight, but all are naked and exposed to the eyes of him to whom we must give account.'
+};
+const gen3_11_13: Verse = {
+	ref: 'Genesis 3:11–13',
+	text: 'He said, “Who told you that you were naked? Have you eaten of the tree of which I commanded you not to eat?” The man said, “The woman whom you gave to be with me, she gave me fruit of the tree, and I ate.” Then the LORD God said to the woman, “What is this that you have done?” The woman said, “The serpent deceived me, and I ate.”'
+};
+const gen3_8_13: Verse = {
+	ref: 'Genesis 3:8–13',
+	text: 'And they heard the sound of the LORD God walking in the garden… and the man and his wife hid themselves… among the trees of the garden. But the LORD God called to the man and said to him, “Where are you?” … The man said, “The woman whom you gave to be with me, she gave me fruit of the tree, and I ate.” … The woman said, “The serpent deceived me, and I ate.”'
 };
 
 export const lesson: Lesson = {
@@ -88,7 +97,7 @@ export const lesson: Lesson = {
 			type: 'truefalse',
 			statement: 'God asked “Where are you?” because he did not know where Adam was.',
 			answer: false,
-			verse: psa139_7,
+			verse: heb4_13,
 			explanation: 'God sees everything. He asked so that Adam would come out and answer him.'
 		},
 		{
@@ -100,7 +109,7 @@ export const lesson: Lesson = {
 				['The woman blamed', 'The serpent'],
 				['God asked', '“Did you eat from the tree?”']
 			],
-			verse: gen3_12_13
+			verse: gen3_11_13
 		},
 		{
 			id: 'a4-why-hide',
@@ -141,7 +150,7 @@ export const lesson: Lesson = {
 				'Adam blames the woman',
 				'The woman blames the serpent'
 			],
-			verse: gen3_12_13
+			verse: gen3_8_13
 		}
 	]
 };

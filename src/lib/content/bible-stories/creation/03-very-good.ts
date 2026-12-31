@@ -25,6 +25,15 @@ const gen2_3: Verse = {
 	text: 'So God blessed the seventh day and made it holy, because on it God rested from all his work that he had done in creation.'
 };
 
+const gen1_3_2_3: Verse = {
+	ref: 'Genesis 1:3–2:3',
+	text: 'And God said, “Let there be light,” … the first day. … And God made the two great lights … and the stars. … the fourth day. … And God made the beasts of the earth according to their kinds. … So God created man in his own image … the sixth day. … So God blessed the seventh day and made it holy, because on it God rested from all his work that he had done in creation.'
+};
+const gen1_3_2_2: Verse = {
+	ref: 'Genesis 1:3–2:2',
+	text: 'And God said, “Let there be light,” … the first day. … “Let there be an expanse in the midst of the waters” … the second day. … “Let the dry land appear.” … “Let the earth sprout vegetation” … the third day. … “Let there be lights in the expanse of the heavens” … the fourth day. … “Let the waters swarm with swarms of living creatures, and let birds fly above the earth” … the fifth day. … “Let the earth bring forth living creatures” … “Let us make man in our image” … the sixth day. … And he rested on the seventh day from all his work that he had done.'
+};
+
 export const lesson: Lesson = {
 	id: 'very-good',
 	title: 'Very good',
@@ -105,7 +114,7 @@ export const lesson: Lesson = {
 				['Day 6', 'Animals and people'],
 				['Day 7', 'God rested and made the day holy']
 			],
-			verse: gen2_2
+			verse: gen1_3_2_3
 		},
 		{
 			id: 'c3-order',
@@ -120,7 +129,7 @@ export const lesson: Lesson = {
 				'Animals and people',
 				'Rest'
 			],
-			verse: gen2_2
+			verse: gen1_3_2_2
 		},
 		{
 			id: 'c3-food',

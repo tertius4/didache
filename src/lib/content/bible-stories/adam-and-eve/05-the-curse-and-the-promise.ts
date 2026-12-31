@@ -25,6 +25,23 @@ const gen3_21: Verse = {
 	text: 'And the LORD God made for Adam and for his wife garments of skins and clothed them.'
 };
 
+const gen3_15_1john3_8: Verse = {
+	ref: 'Genesis 3:15; 1 John 3:8',
+	text: '“…he shall bruise your head, and you shall bruise his heel.” … The reason the Son of God appeared was to destroy the works of the devil.'
+};
+const gen3_15_21: Verse = {
+	ref: 'Genesis 3:15, 21',
+	text: '“I will put enmity between you and the woman, and between your offspring and her offspring; he shall bruise your head, and you shall bruise his heel.” … And the LORD God made for Adam and for his wife garments of skins and clothed them.'
+};
+const gen3_14_19: Verse = {
+	ref: 'Genesis 3:14–19',
+	text: '“…on your belly you shall go…” … “…he shall bruise your head…” … “…cursed is the ground because of you… thorns and thistles it shall bring forth for you…” … “…for you are dust, and to dust you shall return.”'
+};
+const gen3_14_21: Verse = {
+	ref: 'Genesis 3:14–21',
+	text: 'The LORD God said to the serpent, “…cursed are you…” … “…he shall bruise your head…” … “…thorns and thistles it shall bring forth for you…” … The man called his wife’s name Eve… And the LORD God made for Adam and for his wife garments of skins and clothed them.'
+};
+
 export const lesson: Lesson = {
 	id: 'the-curse-and-the-promise',
 	title: 'The curse and the promise',
@@ -76,14 +93,14 @@ export const lesson: Lesson = {
 			prompt: 'Who is the child of the woman who would crush the serpent’s head?',
 			options: ['Adam', 'Noah', 'Jesus'],
 			answer: 'Jesus',
-			verse: gen3_15
+			verse: gen3_15_1john3_8
 		},
 		{
 			id: 'a5-kindly',
 			type: 'truefalse',
 			statement: 'After Adam and Eve sinned, God never spoke kindly to them again.',
 			answer: false,
-			verse: gen3_21,
+			verse: gen3_15_21,
 			explanation: 'God made them a promise, and he made clothes for them and clothed them.'
 		},
 		{
@@ -105,7 +122,7 @@ export const lesson: Lesson = {
 				['The ground', 'Would grow thorns'],
 				['Adam', 'Would return to the dust']
 			],
-			verse: gen3_15
+			verse: gen3_14_19
 		},
 		{
 			id: 'a5-clothes',
@@ -145,7 +162,7 @@ export const lesson: Lesson = {
 				'Adam names his wife Eve',
 				'God makes clothes of skin for them'
 			],
-			verse: gen3_21
+			verse: gen3_14_21
 		}
 	]
 };

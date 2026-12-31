@@ -32,9 +32,14 @@ const gen1_12: Verse = {
 	ref: 'Genesis 1:12',
 	text: 'The earth brought forth vegetation, plants yielding seed according to their own kinds, and trees bearing fruit in which is their seed, each according to its kind. And God saw that it was good.'
 };
-const gen1_13: Verse = {
-	ref: 'Genesis 1:13',
-	text: 'And there was evening and there was morning, the third day.'
+
+const gen1_3_13: Verse = {
+	ref: 'Genesis 1:3–13',
+	text: 'And God said, “Let there be light,” … the first day. … And God said, “Let there be an expanse in the midst of the waters” … the second day. … And God said, “… let the dry land appear.” … And God said, “Let the earth sprout vegetation…” … And there was evening and there was morning, the third day.'
+};
+const psa90_2: Verse = {
+	ref: 'Psalm 90:2',
+	text: 'Before the mountains were brought forth, or ever you had formed the earth and the world, from everlasting to everlasting you are God.'
 };
 
 export const lesson: Lesson = {
@@ -111,7 +116,7 @@ export const lesson: Lesson = {
 			type: 'order',
 			prompt: 'Put the first three days in order',
 			items: ['Light', 'Sky', 'Dry land and plants'],
-			verse: gen1_13
+			verse: gen1_3_13
 		},
 		{
 			id: 'c1-gathered-waters',
@@ -124,7 +129,7 @@ export const lesson: Lesson = {
 		{
 			id: 'c1-light-good',
 			type: 'mc',
-			prompt: 'What did God see about the light?',
+			prompt: 'What did God think of the light?',
 			options: ['It was good', 'It was too bright', 'It was too small'],
 			answer: 'It was good',
 			verse: gen1_4
@@ -134,7 +139,7 @@ export const lesson: Lesson = {
 			type: 'truefalse',
 			statement: 'Before anything was made, there was nothing at all, not even God.',
 			answer: false,
-			verse: gen1_1,
+			verse: psa90_2,
 			explanation: 'God was there before anything else. He made everything that exists.'
 		},
 		{

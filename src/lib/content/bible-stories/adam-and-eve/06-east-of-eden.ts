@@ -21,6 +21,15 @@ const john14_6: Verse = {
 	text: 'Jesus said to him, “I am the way, and the truth, and the life. No one comes to the Father except through me.”'
 };
 
+const gen3_22_23: Verse = {
+	ref: 'Genesis 3:22–23',
+	text: 'Then the LORD God said, “Behold, the man has become like one of us in knowing good and evil. Now, lest he reach out his hand and take also of the tree of life and eat, and live forever—” therefore the LORD God sent him out from the garden of Eden to work the ground from which he was taken.'
+};
+const gen2_7_3_23: Verse = {
+	ref: 'Genesis 2:7–3:23',
+	text: 'the LORD God formed the man of dust from the ground… The LORD God took the man and put him in the garden of Eden… And the rib that the LORD God had taken from the man he made into a woman… But the serpent said to the woman, “You will not surely die.” … she took of its fruit and ate… and he ate. … therefore the LORD God sent him out from the garden of Eden…'
+};
+
 export const lesson: Lesson = {
 	id: 'east-of-eden',
 	title: 'East of Eden',
@@ -68,7 +77,7 @@ export const lesson: Lesson = {
 				'They wanted to see the world'
 			],
 			answer: 'Because they had sinned',
-			verse: gen3_23
+			verse: gen3_22_23
 		},
 		{
 			id: 'a6-sword',
@@ -98,7 +107,7 @@ export const lesson: Lesson = {
 				'Adam and Eve eat the fruit',
 				'God sends them out of the garden'
 			],
-			verse: gen3_23
+			verse: gen2_7_3_23
 		},
 		{
 			id: 'a6-opens-way',
